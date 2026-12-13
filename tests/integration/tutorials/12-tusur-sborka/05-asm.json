@@ -1,0 +1,12 @@
+[
+ {"tool": "doc_create", "args": {"kind": "assembly"}, "as": "a", "note": "шаг 1: новая сборка"},
+ {"tool": "doc_save", "args": {"doc": "${a.document.doc}", "path": "${work}/Сборка.a3d"}, "note": "сохранить в папку деталей под именем Сборка"},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Сборка.a3d}", "path": "${work}/Корпус.m3d", "fixed": true}, "note": "Корпус первым, зафиксирован"},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Сборка.a3d}", "path": "${work}/Пружина.m3d"}},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Сборка.a3d}", "path": "${work}/Втулка.m3d"}},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Сборка.a3d}", "path": "${work}/Ось.m3d"}},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Сборка.a3d}", "path": "${work}/Гайка.m3d"}},
+ {"tool": "part_set_properties", "args": {"doc": "${doc:Сборка.a3d}", "marking": "РТФ1.000000.000", "name": "Сборка"}, "note": "в уроке обозначение сборки 'РТФ1.000000.000 СБ'; СБ - код чертежа, в модель не пишу"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Сборка.a3d}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборка.a3d}", "sections": ["components"]}}
+]

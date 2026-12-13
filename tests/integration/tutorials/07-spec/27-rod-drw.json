@@ -1,0 +1,12 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "sections": ["review"]}, "allow_error": true, "note": "И16: до drw_rebuild"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {}, "refresh": false}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/rod-1-opened.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "drw_rebuild", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}, "allow_error": true, "note": "И17: перестроить чертёж детали"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {}, "refresh": false}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/rod-2-rebuilt.png"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

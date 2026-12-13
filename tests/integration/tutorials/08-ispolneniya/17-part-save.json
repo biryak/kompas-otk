@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["review"]}, "note": "ревизия при текущем -01"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 0}, "note": "вернуть базовое текущим перед сохранением"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["review"]}, "note": "ревизия при текущем базовом"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Контакт.m3d}"}, "note": "шаг Д17: сохранить деталь"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Контакт.m3d}"}},
+ {"tool": "doc_list", "args": {}}
+]

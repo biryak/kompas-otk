@@ -1,0 +1,8 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["sketches", "errors", "mass"]}, "note": "новый рабочий процесс: состояние эскизов без правок в этом сеансе"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Пластина.m3d}", "save": true}, "note": "параметрическая пластина в размерах урока"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Пластина_коорд_2.m3d}", "save": true}, "note": "пластина координатами"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Проба.m3d}", "save": true}, "note": "пробная деталь (в ней остались пустые эскизы после ROLLBACK_INCOMPLETE)"},
+ {"tool": "doc_list", "args": {}}
+]

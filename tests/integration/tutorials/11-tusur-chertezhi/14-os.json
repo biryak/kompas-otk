@@ -1,0 +1,14 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус.m3d}"}},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p"},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "sections": ["properties", "mass"]}, "note": "какой материал у новой детали по умолчанию"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Ось.m3d"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Ось.m3d}", "plane": "ZX", "name": "Эскиз_ромб_50", "parametric": false, "entities": [{"type": "polyline", "closed": true, "points": [[25, 0], [0, 25], [-25, 0], [0, -25]]}]}, "as": "s1", "note": "ромб, диагональ 50 - с рисунка"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Ось.m3d}", "sketch": "${s1.created[0]}", "depth": 20, "name": "Ромб_20"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Ось.m3d}", "plane": "ZX", "name": "Эскиз_D5_58", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 29}], "dimensions": [{"type": "diameter", "of": "e0", "var": "os_D5"}]}, "as": "s2", "note": "D5=58"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Ось.m3d}", "sketch": "${s2.created[0]}", "depth": 50, "direction": "reverse", "name": "Цилиндр_D58_H1_50"}, "note": "H1=50, в обратную сторону"},
+ {"tool": "select", "args": {"doc": "${doc:Ось.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0], "extreme": "min_y", "expect_count": 1}, "as": "f"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Ось.m3d}", "plane": "${f.candidates[0].topo}", "name": "Эскиз_D1_50", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 25}], "dimensions": [{"type": "diameter", "of": "e0", "var": "os_D1"}]}, "as": "s3", "note": "D1=50"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Ось.m3d}", "sketch": "${s3.created[0]}", "depth": 100, "name": "Вал_D50_H2_100"}, "as": "x3", "note": "H2=100"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Ось.m3d}", "sections": ["bbox", "mass"]}}
+]

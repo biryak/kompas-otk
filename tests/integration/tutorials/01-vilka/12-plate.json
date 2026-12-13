@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${t.tree[-1].obj}", "delete": true}, "note": "шаг 11, обход: удалить эскиз, чтобы создать его заново одним вызовом"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "ZX", "entities": [{"type": "rect", "id": "r", "x": -17, "y": -35, "w": 34, "h": 70}, {"type": "line", "id": "d1", "x1": 0, "y1": 0, "x2": 17, "y2": 35, "axis": true}, {"type": "line", "id": "d2", "x1": 0, "y1": 0, "x2": -17, "y2": -35, "axis": true}], "constraints": [{"type": "coincident", "a": "d1:start", "b": "d2:start"}, {"type": "collinear", "a": "d1", "b": "d2"}, {"type": "equal_length", "a": "d1", "b": "d2"}, {"type": "coincident", "a": "d1:end", "b": "r.1:end"}, {"type": "coincident", "a": "d2:end", "b": "r.0:start"}, {"type": "fix", "a": "d1:start"}], "dimensions": [{"type": "length", "of": "r.0", "var": "W"}, {"type": "length", "of": "r.1", "var": "H"}]}, "as": "s1", "note": "шаги 8-11: прямоугольник 34x70, размеры, центр закреплён в (0,0) через две осевые полудиагонали"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s1.created[0]}", "depth": 16}, "as": "e1", "note": "шаг 13: выдавить на 16"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${s1.created[0]}", "params": {"H": 56}}, "note": "шаг 14: размер 70 -> 56"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${s1.created[0]}", "sections": []}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}}
+]

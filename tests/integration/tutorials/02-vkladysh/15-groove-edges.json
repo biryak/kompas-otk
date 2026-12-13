@@ -1,0 +1,6 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[5].obj}"}, "note": "рёбра проточки"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "curve_type": "arc"}, "note": "все дуги"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "curve_type": "circle"}, "note": "все окружности"}
+]

@@ -1,0 +1,13 @@
+[
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}, "note": "сохранить СБ с позициями"},
+ {"tool": "doc_open", "args": {"path": "${work}/Гайка_2.М6-6H_ГОСТ_3032-76.m3d", "read_only": false}, "as": "n"},
+ {"tool": "inspect_model", "args": {"doc": "${n.document.doc}", "sections": ["properties"]}},
+ {"tool": "part_set_properties", "args": {"doc": "${n.document.doc}", "spec_section": "standard"}, "note": "С3: Гайка — в «Стандартные изделия»"},
+ {"tool": "inspect_model", "args": {"doc": "${n.document.doc}", "sections": ["properties"]}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_save", "args": {"doc": "${n.document.doc}"}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${n.document.doc}"}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

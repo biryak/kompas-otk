@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "as": "t", "note": "до изменения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура до"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Пластина.m3d}", "items": [{"name": "H_plate", "value": 12, "note": "толщина пластины, мм"}, {"name": "v55", "obj": "${t.tree[2].obj}", "expr": "H_plate"}]}, "allow_error": true, "note": "изменение 3: глубина выдавливания 10 -> 12 через переменную детали H_plate"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура после"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[2].obj}", "sections": []}, "note": "выдавливание после", "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["variables", "holes", "review"]}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Пластина.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 1, 0]}, "note": "плоские грани с нормалью +Y: дно глухих карманов", "allow_error": true}
+]

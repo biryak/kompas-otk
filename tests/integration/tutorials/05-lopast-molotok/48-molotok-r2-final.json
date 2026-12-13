@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${t.tree[35].obj}", "expect_count": 8}, "as": "eb", "note": "М21: стык обуха и бойка"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Молоток.m3d}", "kind": "fillet", "size": 2, "edges": ["${eb.candidates[0].topo}", "${eb.candidates[1].topo}", "${eb.candidates[2].topo}", "${eb.candidates[3].topo}", "${eb.candidates[4].topo}", "${eb.candidates[5].topo}", "${eb.candidates[6].topo}", "${eb.candidates[7].topo}"], "name": "Скругление_стыка_бойка_R2"}, "as": "f2", "allow_error": true, "note": "М21: R2"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "face", "created_by": "${f2.created[0]}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["tree", "variables", "mass", "bbox", "errors", "properties", "bodies", "holes", "sketches", "review"]}, "note": "М22: масса и центр тяжести; итог"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Молоток.m3d}"}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "face"}, "allow_error": true, "note": "все грани"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Молоток.m3d}", "view": "iso", "fit": true, "save_to": "${work}/molotok-iso.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Молоток.m3d}"}, "note": "М23: сохранить"}
+]

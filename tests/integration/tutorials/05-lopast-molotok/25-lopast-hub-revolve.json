@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Лопасть.m3d}", "obj": "${t.tree[37].obj}", "delete": true}, "note": "убрать цилиндр: уклон на нём не строится"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Лопасть.m3d}", "obj": "${t.tree[36].obj}", "delete": true}, "note": "убрать эскиз окружности"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Лопасть.m3d}", "plane": "ZX", "name": "Эскиз_ось_конус", "entities": [{"type": "polyline", "id": "k", "closed": true, "points": [[0, 20], [103.52654, 20], [61.208064, -220], [0, -220]]}]}, "as": "s", "note": "Л16-17 (замена): полупрофиль конуса на ZX: r=100 при z=0, уклон 10°, z от -20 до 220"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Лопасть.m3d}", "sketch": "${s.created[0]}", "axis": "Z", "angle": 360, "name": "Ось_лопасти_конус"}, "as": "r", "allow_error": true, "note": "Л17 (замена): конус вращением вокруг Z"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "created_by": "${r.created[0]}"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Лопасть.m3d}"}}
+]

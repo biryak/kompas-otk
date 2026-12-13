@@ -1,0 +1,4 @@
+[
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}", "base_view": 2, "kind": "cut_view", "line": [90, 0, -90, 0], "letter": "А", "x": 290, "y": 200}, "as": "sec", "note": "фронтальный разрез по оси; в уроке - на месте главного вида, половина вида + половина разреза"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}", "fit": true, "size": 1400, "save_to": "${work}/vtulka-2-section.png"}}
+]

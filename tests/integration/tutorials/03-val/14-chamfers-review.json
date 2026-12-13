@@ -1,0 +1,13 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 10, "extreme": "min_x", "expect_count": 1}, "as": "ea", "note": "шаг 28: кромка торца D20"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 12.5, "extreme": "max_x", "expect_count": 1}, "as": "eb", "note": "шаг 28: кромка торца D25"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "chamfer", "edges": ["${ea.candidates[0].topo}", "${eb.candidates[0].topo}"], "size": 1.6, "angle": 45, "name": "Фаска_1.6x45_торцы"}, "as": "ch1", "allow_error": true, "note": "шаг 28: фаски 1.6 (какие рёбра - на рисунке; ПРИНЯТО: торцы вала)"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 20, "extreme": "min_x", "expect_count": 1}, "as": "ec"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 20, "extreme": "max_x", "expect_count": 1}, "as": "ed"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "chamfer", "edges": ["${ec.candidates[0].topo}", "${ed.candidates[0].topo}"], "size": 2, "angle": 45, "name": "Фаска_2x45_червяк"}, "as": "ch2", "allow_error": true, "note": "шаг 28: фаски 2 (ПРИНЯТО: кромки ступени D40)"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 0, 1]}, "allow_error": true, "note": "дно шпоночного паза: z должно быть 6.5"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вал червячный.m3d}", "sections": ["tree", "mass", "bbox", "properties", "errors", "holes", "review"]}},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вал червячный.m3d}"}, "allow_error": true, "note": "проверка геометрии"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вал червячный.m3d}"}, "note": "шаг 30: сохранить"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вал червячный.m3d}", "view": "iso", "fit": true, "size": 1200, "save_to": "${work}/calls/val-iso.png"}, "allow_error": true}
+]

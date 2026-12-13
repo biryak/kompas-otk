@@ -1,0 +1,10 @@
+[
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 0}, {"name": "Delta", "value": 23}]}, "note": "Ч17: Alpha=0, Delta=23"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["tree", "components", "variables", "mass", "bbox", "properties", "errors"]}, "as": "im", "note": "итог сборки для сверки с образцом"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["review"]}, "note": "ревизия сборки"},
+ {"tool": "asm_check_collisions", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "note": "как сервер относит Гайку"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "measure": ["${im.components[1].obj}", "${im.components[2].obj}"]}, "allow_error": true, "note": "зазор Опора - Гайка"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "view": "iso", "fit": true, "size": 1200, "save_to": "${work}/calls/asm-iso.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

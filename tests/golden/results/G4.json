@@ -1,0 +1,96 @@
+{
+ "id": "G4",
+ "state": "final",
+ "expected": {
+  "volume_mm3": 106061.5927206936,
+  "bbox_mm": [
+   120,
+   80,
+   60
+  ]
+ },
+ "measured": {
+  "volume_mm3": 106061.59272069353,
+  "mass_kg": 0.8332198724137684,
+  "density_g_cm3": 7.855999999999998,
+  "material": "Сталь 10 ГОСТ 1050-2013",
+  "bbox_mm": [
+   120.0,
+   80.00000000000001,
+   60.00000000000001
+  ],
+  "tree": [
+   "Начало координат",
+   "Эск_корпус",
+   "Корпус",
+   "Оболочка_3",
+   "Пл_дно",
+   "Эск_бобышки",
+   "Бобышки",
+   "Отв_M4",
+   "Резьба M4",
+   "Отв_M4",
+   "Резьба M4",
+   "Отв_M4",
+   "Резьба M4",
+   "Отв_M4",
+   "Резьба M4",
+   "Скругл_R2"
+  ],
+  "kompas_settings": {
+   "CalculationMethod": 2,
+   "DensityMode": false,
+   "MassSettingMode": 0,
+   "AccuracyMassProperties": 25.510205081632655
+  }
+ },
+ "volume_rel_error": -6.860124789323307e-16,
+ "bbox_abs_error_mm": [
+  0.0,
+  1.4210854715202004e-14,
+  7.105427357601002e-15
+ ],
+ "mass_rel_error": 2.6648980932462236e-16,
+ "threads": [
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "p": 0.7,
+   "d1": 3.242,
+   "table": "cil1_24705-2004",
+   "standard": "Метрическая резьба ГОСТ 24705-2004 (ISO 724:1993)",
+   "hole_diameter": 3.242,
+   "designation_read_back": "M4"
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "p": 0.7,
+   "d1": 3.242,
+   "table": "cil1_24705-2004",
+   "standard": "Метрическая резьба ГОСТ 24705-2004 (ISO 724:1993)",
+   "hole_diameter": 3.242,
+   "designation_read_back": "M4"
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "p": 0.7,
+   "d1": 3.242,
+   "table": "cil1_24705-2004",
+   "standard": "Метрическая резьба ГОСТ 24705-2004 (ISO 724:1993)",
+   "hole_diameter": 3.242,
+   "designation_read_back": "M4"
+  },
+  {
+   "designation": "M4",
+   "d": 4.0,
+   "p": 0.7,
+   "d1": 3.242,
+   "table": "cil1_24705-2004",
+   "standard": "Метрическая резьба ГОСТ 24705-2004 (ISO 724:1993)",
+   "hole_diameter": 3.242,
+   "designation_read_back": "M4"
+  }
+ ]
+}

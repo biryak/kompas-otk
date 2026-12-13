@@ -1,0 +1,11 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 8.647, "extreme": "min_y", "expect_count": 1}, "as": "ec", "allow_error": true, "note": "шаг 37: кромка отверстия на торце"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вилка.m3d}", "kind": "chamfer", "size": 2.103, "angle": 45, "edges": ["${ec.candidates[0].topo}"]}, "allow_error": true, "note": "шаг 37, обход: зенковка d21,5x90 как фаска 2,103x45 на кромке отверстия"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [24.0, 16.0, 20.0], "expect_count": 1, "direction": [0.0, 0.0, -1.0], "length_mm": 40.0}, "as": "a0", "allow_error": true, "note": "шаг 38: ребро для R7 - по месту (точка и направление)"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [-24.0, 16.0, 20.0], "expect_count": 1, "direction": [0.0, 0.0, -1.0], "length_mm": 40.0}, "as": "a1", "allow_error": true, "note": "шаг 38: ребро для R7 - по месту (точка и направление)"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вилка.m3d}", "kind": "fillet", "size": 7, "edges": ["${a0.candidates[0].topo}", "${a1.candidates[0].topo}"]}, "allow_error": true, "note": "шаг 38: скругление R7 (внутренние рёбра проушина-основание)"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line"}, "note": "line"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "arc"}, "note": "arc"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "circle"}, "note": "circle"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "other"}, "note": "other"}
+]

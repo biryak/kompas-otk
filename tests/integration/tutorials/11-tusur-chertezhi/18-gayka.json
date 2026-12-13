@@ -1,0 +1,13 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Ось.m3d}"}},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Гайка.m3d"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Гайка.m3d}", "plane": "ZX", "name": "Эскиз_кольцо_D6_D1", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 40}, {"type": "circle", "xc": 0, "yc": 0, "r": 25}], "dimensions": [{"type": "diameter", "of": "e0", "var": "gk_D6"}, {"type": "diameter", "of": "e1", "var": "gk_D1"}]}, "as": "s1", "note": "D6=80, D1=50"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Гайка.m3d}", "sketch": "${s1.created[0]}", "depth": 30, "name": "Кольцо_H3_30"}, "note": "H3=30"},
+ {"tool": "select", "args": {"doc": "${doc:Гайка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 40, "extreme": "max_y", "expect_count": 1}, "as": "e"},
+ {"tool": "select", "args": {"doc": "${doc:Гайка.m3d}", "kind": "edge", "expect_count": 1, "at": [40.0, 30.0, 0.0], "curve_type": "circle", "length_mm": 251.327412, "radius_mm": 40.0}, "as": "e_0", "note": "Т.6: e.candidates[0] of the pass, by its geometry"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Гайка.m3d}", "kind": "chamfer", "edges": ["${e_0.candidates[0].topo}"], "size": 5, "angle": 30, "name": "Фаска_5x30"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Гайка.m3d}", "plane": "ZX", "name": "Эскиз_шестигранник_D80", "parametric": false, "entities": [{"type": "polyline", "closed": true, "points": [[40, 0], [20, 34.641], [-20, 34.641], [-40, 0], [-20, -34.641], [20, -34.641]]}]}, "as": "s2", "note": "многоугольник по описанной Ø80 - ломаной"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Гайка.m3d}", "sketch": "${s2.created[0]}", "depth": 30, "new_body": true, "name": "Шестигранник_H3_30"}, "as": "x2"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Гайка.m3d}", "sections": ["bodies"]}}
+]

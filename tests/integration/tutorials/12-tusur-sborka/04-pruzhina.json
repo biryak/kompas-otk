@@ -1,0 +1,16 @@
+[
+ {"tool": "doc_save", "args": {"doc": "${doc:Втулка.m3d}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Втулка.m3d}", "view": "iso", "fit": true, "size": 800, "save_to": "${work}/model-vtulka-fixed.png"}},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "тело-заменитель пружины: спирали у сервера нет"},
+ {"tool": "sketch_create", "args": {"doc": "${p.document.doc}", "plane": "ZX", "name": "Эскиз_пр_кольцо", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 35}, {"type": "circle", "xc": 0, "yc": 0, "r": 29}], "dimensions": [{"type": "diameter", "of": "e0", "var": "pr_Dnar"}, {"type": "diameter", "of": "e1", "var": "pr_Dvn"}]}, "as": "s", "note": "габарит пружины ЛР1 вариант 1: D3=64 по оси прутка, d4=6 -> наружный 70, внутренний 58"},
+ {"tool": "part_extrude", "args": {"doc": "${p.document.doc}", "sketch": "${s.created[0]}", "depth": 50, "name": "Заменитель_H1_50"}, "as": "x", "note": "H1=50"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "marking": "РТФ1.000000.002", "name": "Пружина"}},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Пружина.m3d"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пружина.m3d}", "sections": ["mass", "bbox", "properties"]}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Пружина.m3d}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Втулка.m3d}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Ось.m3d}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Гайка.m3d}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус.m3d}"}},
+ {"tool": "doc_list", "args": {}}
+]

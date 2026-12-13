@@ -1,0 +1,9 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_open", "args": {"path": "${work}/Опора_ОМТ-02.002.cdw", "read_only": true}, "as": "o", "note": "В1: чертёж Опоры (модель не менялась), только чтение"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "export", "args": {"sources": ["${doc:Держатель_ОМТ-02.000.cdw}", "${doc:Стержень_ОМТ-02.001.cdw}", "${o.document.doc}", "${doc:Держатель_ОМТ-02.000.spw}"], "formats": ["pdf"], "out_dir": "${work}/release", "release_check": true, "manifest": true, "wait_s": 90}, "allow_error": true, "note": "В2: pdf комплекта с проверкой выпуска"},
+ {"tool": "export", "args": {"sources": ["${doc:Держатель_ОМТ-02.000.spw}"], "formats": ["xlsx", "pdf"], "out_dir": "${work}/release", "release_check": true, "wait_s": 90}, "allow_error": true, "note": "В3: спецификация xlsx+pdf с проверкой выпуска"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

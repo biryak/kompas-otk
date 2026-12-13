@@ -1,0 +1,6 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line"}, "note": "lines"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "arc"}, "note": "arcs"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "circle"}, "note": "circles"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "other"}, "note": "other"}
+]

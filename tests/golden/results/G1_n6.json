@@ -1,0 +1,56 @@
+{
+ "id": "G1",
+ "state": "n6",
+ "expected": {
+  "volume_mm3": 322935.828035558,
+  "bbox_mm": [
+   140,
+   140,
+   48
+  ]
+ },
+ "measured": {
+  "volume_mm3": 322935.8280355591,
+  "mass_kg": 2.5369838650473526,
+  "density_g_cm3": 7.855999999999998,
+  "material": "Сталь 10 ГОСТ 1050-2013",
+  "bbox_mm": [
+   140.0,
+   140.0,
+   48.0
+  ],
+  "tree": [
+   "Начало координат",
+   "Эск_диск",
+   "Диск",
+   "Пл_ступица",
+   "Эск_ступица",
+   "Ступица",
+   "Отв_D50H7",
+   "Отв_D11",
+   "Отв_крепёжные",
+   "Фаска_наружн_1x45"
+  ],
+  "kompas_settings": {
+   "CalculationMethod": 2,
+   "DensityMode": false,
+   "MassSettingMode": 0,
+   "AccuracyMassProperties": 25.510205081632655
+  }
+ },
+ "volume_rel_error": 3.4246604475057092e-15,
+ "bbox_abs_error_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mass_rel_error": 5.251383928392943e-16,
+ "bore_tolerance": {
+  "name": "v53",
+  "tolerance": {
+   "field": "H7",
+   "upper_mm": 0.025,
+   "lower_mm": 0.0
+  }
+ }
+}

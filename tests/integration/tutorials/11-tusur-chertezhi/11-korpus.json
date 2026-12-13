@@ -1,0 +1,7 @@
+[
+ {"tool": "aux_plane", "args": {"doc": "${doc:Корпус.m3d}", "kind": "offset", "base": "XY", "offset": 110, "name": "Пл_ось_ножки"}, "as": "pl"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Корпус.m3d}", "kind": "axis", "by": "two_points", "points": [[110, -70, 110], [110, -30, 110]], "name": "Ось_ножки"}, "as": "ax"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "${pl.created[0]}", "name": "Эскиз_сфера_R15", "parametric": false, "entities": [{"type": "arc", "xc": 110, "yc": -50, "r": 15, "a1": -90, "a2": 90}, {"type": "line", "x1": 110, "y1": -35, "x2": 110, "y2": -65}]}, "as": "s6"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s6.created[0]}", "axis": "${ax.created[0]}", "op": "cut", "name": "Вырез_сфера_R15"}, "as": "rv", "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "mass", "bbox"]}}
+]

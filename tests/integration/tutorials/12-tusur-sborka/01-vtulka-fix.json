@@ -1,0 +1,7 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Втулка.m3d}", "obj": "${t.tree[11].obj}", "delete": true}, "note": "удалить Зеркало_ребра (ребро на бобышке, которой в уроке нет)"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Втулка.m3d}", "obj": "${t.tree[10].obj}", "delete": true}, "note": "удалить Ребро_10"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Втулка.m3d}", "obj": "${t.tree[6].obj}", "delete": true}, "note": "удалить Бобышка_D70_H50: в ЛР1 это вырез D2 на H1 (полость под пружину), в проходе 11 построено выдавливание"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree", "mass", "bbox"]}, "as": "t2"}
+]

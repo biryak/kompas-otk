@@ -1,0 +1,10 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Контактный_элемент.a3d", "read_only": false}, "as": "a", "note": "шаг С1: открыть сборку"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "list"}},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "mass", "bbox", "properties", "embodiment", "errors"]}},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "create", "number": "01"}, "allow_error": true, "note": "шаг С2: исполнение сборки -01"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "mass", "bbox", "properties", "embodiment", "errors"]}, "as": "c"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "obj": "${c.components[1].obj}"}, "allow_error": true, "note": "что сервер знает о компоненте Контакт"},
+ {"tool": "asm_bom", "args": {"doc": "${a.document.doc}", "embodiments": "all"}},
+ {"tool": "doc_list", "args": {}}
+]

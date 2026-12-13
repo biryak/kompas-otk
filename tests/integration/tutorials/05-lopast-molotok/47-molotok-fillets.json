@@ -1,0 +1,15 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${t.tree[33].obj}", "expect_count": 16}, "as": "eo"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${t.tree[30].obj}", "expect_count": 24}, "as": "ew"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Молоток.m3d}", "kind": "fillet", "size": 3, "edges": ["${eo.candidates[0].topo}", "${eo.candidates[1].topo}", "${eo.candidates[3].topo}", "${eo.candidates[6].topo}", "${eo.candidates[7].topo}", "${eo.candidates[8].topo}", "${eo.candidates[14].topo}", "${eo.candidates[15].topo}", "${ew.candidates[1].topo}", "${ew.candidates[4].topo}", "${ew.candidates[10].topo}", "${ew.candidates[11].topo}", "${ew.candidates[14].topo}", "${ew.candidates[21].topo}", "${ew.candidates[22].topo}", "${ew.candidates[23].topo}"], "name": "Скругление_стыков_R3"}, "as": "f3", "allow_error": true, "note": "М21: R3 по двум стыкам элементов (x=-40 и x=0), по 8 рёбер"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 15, "extreme": "min_x", "expect_count": 1}, "as": "c1", "note": "М20: кромка торца бойка"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Молоток.m3d}", "kind": "chamfer", "size": 1, "angle": 45, "edges": ["${c1.candidates[0].topo}"], "name": "Фаска_бойка_1x45"}, "as": "ch", "allow_error": true, "note": "М20: фаска 1×45°"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 15, "extreme": "max_x", "expect_count": 1}, "as": "c2", "note": "М21: задняя кромка бойка"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Молоток.m3d}", "kind": "fillet", "size": 1, "edges": ["${c2.candidates[0].topo}"], "name": "Скругление_бойка_R1"}, "as": "f1", "allow_error": true, "note": "М21: R1"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${t.tree[35].obj}"}, "allow_error": true, "note": "рёбра бойка"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "face", "created_by": "${f3.created[0]}"}, "allow_error": true, "note": "грани R3"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Молоток.m3d}"}}
+]

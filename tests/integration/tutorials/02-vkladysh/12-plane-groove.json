@@ -1,0 +1,10 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -0.382683, 0.92388], "expect_count": 1}, "as": "f", "note": "шаг 8: боковая плоская грань (+Z), через ось"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "angle", "base": "${f.candidates[0].topo}", "line": "X", "angle": 5, "name": "Плоскость_дно_проточки"}, "as": "pl", "allow_error": true, "note": "шаг 8: плоскость под углом 5 к грани через ось X"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${pl.created[0]}", "XY"]}, "allow_error": true, "note": "шаг 9: в какую сторону легла плоскость (нужно 17.5 к XY, внутрь тела)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${pl.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вкладыш.m3d}", "plane": "${f.candidates[0].topo}", "name": "Эскиз_проточка", "entities": [{"type": "polyline", "id": "g", "closed": true, "points": [[53, 90], [53, 63], [76.390368, 63], [95.295941, 90], [86.750519, 90], [74.146783, 72], [60, 72], [60, 90]]}]}, "as": "s2", "allow_error": true, "note": "шаги 10-12: эскиз проточки на грани. Тонкой стенки у вращения нет, поэтому рисуется сама полоса шириной 7 вокруг трапеции (П-образный контур), числами"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Вкладыш.m3d}", "sketch": "${s2.created[0]}", "axis": "X", "angle": 5, "op": "cut", "name": "Проточка"}, "as": "r2", "allow_error": true, "note": "шаг 13: вырезать вращением; способа 'до объекта' и тонкой стенки нет - угол 5"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${r2.created[0]}"}, "allow_error": true, "note": "грани проточки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}}
+]

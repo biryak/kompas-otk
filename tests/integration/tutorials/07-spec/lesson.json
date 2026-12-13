@@ -1,0 +1,17 @@
+{
+ "inputs": [
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Держатель_ОМТ-02.000.a3d",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Держатель_ОМТ-02.000.cdw",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Опора_ОМТ-02.002.cdw",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Опора_ОМТ-02.002.m3d",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Стержень_ОМТ-02.001.cdw",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Стержень_ОМТ-02.001.m3d",
+  "Азбука_КОМПАС-3D/6.Держатель_Спецификация/Гайка_2.М6-6H_ГОСТ_3032-76.m3d"
+ ],
+ "folders": [
+  "probe",
+  "release/plain",
+  "release/bydes"
+ ],
+ "updated": "03.12.2026: the folders the pass had made by hand (probe, release) are made for the replay - without them the probe specification and the exports did not run at all. 24-spec-after-change[3]: since 7912762 (29.11) spec_create keeps the assembly attached in the saved file, so KOMPAS marks the open specification changed when its assembly is saved; the close says what to do with that (save=true) - in the pass the specification was not attached and stayed unchanged; left as they are (the server answers more than in the pass): 23-rod-chamfer[2] lists the excluded chamfer in the tree, 27-rod-drw[4] drw_rebuild rebuilds a drawing with unsaved changes where the pass was refused"
+}

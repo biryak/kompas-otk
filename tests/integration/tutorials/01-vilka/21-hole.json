@@ -1,0 +1,8 @@
+[
+ {"tool": "select", "args": {"kind": "thread", "query": "M20"}, "allow_error": true, "note": "шаг 36: резьба М20 из справочника"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0], "extreme": "min_y", "expect_count": 1}, "as": "f", "note": "шаг 36: торец бобышки d45 (Y=-31)"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Вилка.m3d}", "face": "${f.candidates[0].topo}", "at": [0, 0], "thread": "M20", "depth": 30, "thread_length": 25, "end": "cone"}, "as": "h", "allow_error": true, "note": "шаги 36-37: отверстие М20, глубина 30, резьба 25; зенковку задать нечем"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${h.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["holes", "mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "circle"}, "note": "круглые рёбра"}
+]

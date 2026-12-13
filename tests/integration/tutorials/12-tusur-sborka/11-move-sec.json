@@ -1,0 +1,5 @@
+[
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "view": 3, "x": 215, "y": 170}, "allow_error": true, "note": "разрез на место вида слева, на уровень вида спереди"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "sections": ["review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-3-section-moved.png"}}
+]

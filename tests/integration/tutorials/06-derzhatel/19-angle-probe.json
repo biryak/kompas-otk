@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "errors"]}, "as": "im", "note": "новый сеанс: сопряжение Под углом после Alpha=90"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["review"]}, "note": "видит ли ревизия недействительное сопряжение"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 30}]}, "allow_error": true, "note": "проба: Alpha=30"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "note": "повернулась ли Гайка"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 0}]}, "allow_error": true, "note": "назад: Alpha=0"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}}
+]

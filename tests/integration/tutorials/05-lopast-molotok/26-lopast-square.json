@@ -1,0 +1,9 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 0, -1], "extreme": "min_z", "expect_count": 1}, "as": "f", "note": "Л19: большое основание конуса (z=-20)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Лопасть.m3d}", "plane": "${f.candidates[0].topo}", "name": "Эскиз_квадрат_80", "entities": [{"type": "rect", "id": "q", "x": -40, "y": -40, "w": 80, "h": 80}], "constraints": [{"type": "equal_length", "a": "q.0", "b": "q.1"}, {"type": "fix", "a": "q.0:start"}], "dimensions": [{"type": "length", "of": "q.0", "var": "A_sq"}]}, "as": "s", "note": "Л19: квадрат 80 на основании, равенство сторон, размер; центр — числами"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Лопасть.m3d}", "sketch": "${s.created[0]}", "op": "cut", "depth": 100, "name": "Квадратное_отверстие"}, "as": "x", "allow_error": true, "note": "Л20: вырезать на 100"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["mass", "bbox", "errors", "sketches"]}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "created_by": "${x.created[0]}"}, "allow_error": true, "note": "рёбра выреза"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "curve_type": "circle"}, "allow_error": true, "note": "круглые рёбра"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Лопасть.m3d}"}}
+]

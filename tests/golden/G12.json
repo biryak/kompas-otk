@@ -1,0 +1,4 @@
+{"id": "G12", "stage": "MVP",
+ "task": "Пакетный экспорт: 10 моделей + 5 чертежей (один многолистовой) → STEP/PDF (DXF — см. отчёт фазы 3).",
+ "params": {"models": 10, "drawings": 5},
+ "criteria": {"sources_unchanged": true, "step_reopen_volume_rel": 1e-3, "pdf_pages_equal_sheets": true}}

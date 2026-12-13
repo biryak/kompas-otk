@@ -1,0 +1,7 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Пластина.m3d}", "sketch": "${t.tree[1].obj}", "depth": 10, "name": "Пластина_10"}, "as": "ex", "allow_error": true, "note": "шаг 13: выдавить на 10; эллипс по тексту урока касается дуги R120 в точке (170, 0)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "allow_error": true},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true, "note": "проверка геометрии тела с нулевой стенкой"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["review"]}, "allow_error": true}
+]

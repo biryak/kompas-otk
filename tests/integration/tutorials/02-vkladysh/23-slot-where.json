@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "errors"]}, "as": "t", "note": "что осталось после ошибки sketch_create (changed: unknown)"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${t.tree[10].obj}", "ZX"]}, "allow_error": true, "note": "где лежит эскиз паза: расстояние до ZX"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${t.tree[10].obj}", "XY"]}, "allow_error": true, "note": "расстояние до XY"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${t.tree[10].obj}", "ZY"]}, "allow_error": true, "note": "расстояние до ZY"}
+]

@@ -1,0 +1,8 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "face", "surface_type": "plane", "normal": [-1, 0, 0], "extreme": "min_x", "expect_count": 1}, "as": "f0", "note": "шаг 14: торец x=0"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Вал червячный.m3d}", "face": "${f0.candidates[0].topo}", "at": [0, 0], "diameter": 4, "depth": 5, "end": "cone", "name": "Отв_центровое_A4_лев"}, "as": "h1", "allow_error": true, "note": "шаги 11-16: центровое отверстие ф. A d=4 - цилиндрическая часть part_hole на круглом торце, at=[0,0]"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 2, "extreme": "min_x", "expect_count": 1}, "as": "e0", "allow_error": true, "note": "кромка отверстия на торце"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "chamfer", "edges": ["${e0.candidates[0].topo}"], "size": 2.25, "angle": 60, "name": "Конус_60_центр_отв_лев"}, "as": "c1", "allow_error": true, "note": "конус 60 до D8.5: фаска с катетом 2.25 на торце; ожидаемое изменение объёма -75.75"},
+ {"tool": "select", "args": {"doc": "${doc:Вал червячный.m3d}", "kind": "face", "created_by": "${c1.created[0]}"}, "allow_error": true, "note": "грань конуса"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вал червячный.m3d}", "sections": ["tree", "holes", "mass", "bbox", "errors"]}}
+]

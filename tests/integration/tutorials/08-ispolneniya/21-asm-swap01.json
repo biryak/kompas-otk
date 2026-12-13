@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.a3d}", "sections": ["components", "embodiment"]}, "as": "c"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Контактный_элемент.a3d}", "action": "replace", "target": "${c.components[1].obj}", "path": "${work}/Контакт.m3d"}, "allow_error": true, "note": "шаг С4, проба: replace тем же файлом — выбора исполнения нет"},
+ {"tool": "doc_open", "args": {"path": "${work}/Контакт.m3d", "read_only": false}, "as": "p", "note": "обход: сделать -01 текущим в файле детали и сохранить"},
+ {"tool": "embodiment", "args": {"doc": "${p.document.doc}", "action": "activate", "index": 1}},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}"}},
+ {"tool": "doc_close", "args": {"doc": "${p.document.doc}"}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.a3d}", "sections": ["components", "mass", "embodiment", "errors"]}, "note": "сборка -01 после смены текущего исполнения в файле детали"},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Контактный_элемент.a3d}", "embodiments": "all"}}
+]

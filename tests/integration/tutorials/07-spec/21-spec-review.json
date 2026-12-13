@@ -1,0 +1,4 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "sections": ["review"]}, "allow_error": true, "note": "ревизия после сохранения: остались ли SPEC_ROW_MISSING"},
+ {"tool": "kompas_status", "args": {"workflow": "assembly_bom", "workflow_args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}, "allow_error": true}
+]

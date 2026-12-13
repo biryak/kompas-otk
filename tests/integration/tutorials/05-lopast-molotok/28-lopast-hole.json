@@ -1,0 +1,12 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Лопасть.m3d}", "obj": "${t.tree[41].obj}", "params": {"reverse": true}}, "note": "Л23: плоскость легла на z=-80, перевернуть"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Лопасть.m3d}", "measure": ["${t.tree[41].obj}", "XY"]}, "allow_error": true},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "axis", "by": "two_planes", "refs": ["ZY", "${t.tree[41].obj}"], "name": "Ось_отверстия"}, "as": "ax", "note": "Л23-24: ось отверстия вдоль Y: пересечение ZY и плоскости z=40"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Лопасть.m3d}", "plane": "ZY", "name": "Эскиз_отв_D12_зенк", "entities": [{"type": "polyline", "id": "h", "closed": true, "points": [[-40, 100], [-62.216254, 100], [-46, 90.637537], [-46, 38], [-40, 38]]}]}, "as": "s", "note": "Л22: полупрофиль отверстия Ø12 с конусом зенковки 120° (Ø20 в точке входа оси, конус продлён наружу), до полости"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "created_by": "${s.created[0]}"}, "allow_error": true, "note": "где лёг профиль"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Лопасть.m3d}", "sketch": "${s.created[0]}", "axis": "${ax.created[0]}", "angle": 360, "op": "cut", "name": "Отв_D12_зенк_D20x120"}, "as": "r", "allow_error": true, "note": "Л22-24 (замена): отверстие вырезом вращением"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "created_by": "${r.created[0]}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree", "mass", "bbox", "errors", "holes"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Лопасть.m3d}"}}
+]

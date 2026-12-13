@@ -1,0 +1,7 @@
+[
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Вал червячный.cdw}", "base_view": 1, "kind": "cross_section", "line": [16, 16, 16, -16], "letter": "А", "x": 160, "y": 135}, "as": "s", "allow_error": true, "note": "сечение А-А через шпоночный паз, свободное размещение под главным видом"},
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Вал червячный.cdw}", "base_view": 1, "kind": "detail", "center": [129.5, 12.4], "radius": 4, "scale": 4, "letter": "Б", "x": 300, "y": 135}, "as": "dt", "allow_error": true, "note": "выносной элемент Б (4:1) - канавка для выхода шлифовального круга"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вал червячный.cdw}", "sections": ["tree", "review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вал червячный.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/val-drw-1.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вал червячный.cdw}"}}
+]

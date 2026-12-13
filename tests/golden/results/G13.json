@@ -1,0 +1,58 @@
+{
+ "id": "G13",
+ "findings": [
+  {
+   "severity": "warning",
+   "code": "DEFAULT_NAMES",
+   "message": "4 feature(s) keep KOMPAS default names; give meaningful names (feature_edit rename)",
+   "names": [
+    "Эскиз:1",
+    "Элемент выдавливания:1",
+    "Эскиз:2",
+    "Элемент выдавливания:2"
+   ]
+  },
+  {
+   "severity": "warning",
+   "code": "NO_DESIGNATION",
+   "message": "the part has no designation (обозначение); take it from the user — never invent one (ГОСТ Р 2.201)"
+  },
+  {
+   "severity": "warning",
+   "code": "NO_NAME",
+   "message": "the part has no name (наименование)"
+  },
+  {
+   "severity": "info",
+   "code": "MATERIAL_UNVERIFIED",
+   "message": "material «Сталь самодельная» was not taken from KOMPAS's handbook in this server's history; if it was typed by hand, re-pick it (material_pick)",
+   "material": "Сталь самодельная"
+  },
+  {
+   "severity": "info",
+   "code": "VARIABLES_WITHOUT_NOTE",
+   "message": "part variables without a comment (note in Russian)",
+   "names": [
+    "H"
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "SKETCHES_UNDER_DEFINED",
+   "message": "2 sketch(es) are not fully defined: their sizes are not driving dimensions, so the model is hard to change later (sketch_create dimensions / constraints)",
+   "names": [
+    "Эскиз:1",
+    "Эскиз:2"
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "HOLES_AS_SKETCH_CUTS",
+   "message": "1 cut(s) made from sketch circles: a hole feature (part_hole) carries diameter, depth, thread and drill point and goes to the drawing as a hole",
+   "names": [
+    "Эскиз:2"
+   ]
+  }
+ ],
+ "var": "H"
+}

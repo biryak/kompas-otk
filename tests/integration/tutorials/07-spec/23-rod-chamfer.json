@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}", "obj": "${t.tree[5].obj}", "exclude": true}, "note": "И6: исключить «Фаска:1» из расчёта"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}", "sections": ["tree", "mass", "review"]}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}"}, "note": "И7: сохранить"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}"}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["mass", "errors", "review"]}, "allow_error": true, "note": "И8: сборка после правки детали"},
+ {"tool": "kompas_status", "args": {}}
+]

@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Проба.m3d}", "sections": ["tree", "errors", "sketches"]}, "as": "t", "note": "что осталось в пробной детали после двух ROLLBACK_INCOMPLETE"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Проба.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "allow_error": true, "note": "первый оставшийся эскиз"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Проба.m3d}", "obj": "${t.tree[2].obj}", "sections": []}, "allow_error": true, "note": "второй оставшийся эскиз"}
+]

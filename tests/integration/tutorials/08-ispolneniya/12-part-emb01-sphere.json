@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "embodiment"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[3].obj}", "delete": true}, "allow_error": true, "note": "шаг Д4: удалить Эскиз:2"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Контакт.m3d}", "plane": "XY", "name": "Эскиз:3", "entities": [{"id": "ax", "type": "line", "x1": -4, "y1": 0, "x2": 0, "y2": 0}, {"id": "v", "type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 4}, {"id": "arc", "type": "arc", "xc": 0, "yc": 0, "r": 4, "a1": 90, "a2": 180, "ccw": true}], "constraints": [{"type": "coincident", "a": "ax:end", "b": "v:start"}, {"type": "coincident", "a": "v:end", "b": "arc:start"}, {"type": "coincident", "a": "arc:end", "b": "ax:start"}, {"type": "fix", "a": "v:start"}], "dimensions": [{"type": "radius", "of": "arc", "var": "R_sph", "expr": "H"}]}, "as": "sk", "allow_error": true, "note": "шаг Д5: эскиз полукруга R4, размер = H"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${sk.created[0]}"}, "allow_error": true},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Контакт.m3d}", "sketch": "${sk.created[0]}", "axis": "X"}, "as": "rv", "allow_error": true, "note": "шаг Д6: элемент вращения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment", "sketches"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}}
+]

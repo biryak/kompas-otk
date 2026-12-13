@@ -1,0 +1,6 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "export", "args": {"sources": ["${doc:Держатель_ОМТ-02.000.cdw}", "${doc:Стержень_ОМТ-02.001.cdw}", "${doc:Опора_ОМТ-02.002.cdw}", "${doc:Держатель_ОМТ-02.000.spw}"], "formats": ["pdf"], "out_dir": "${work}/release/plain", "wait_s": 90}, "allow_error": true, "note": "В4: pdf без проверки выпуска, имена по документу: СБ и спецификация называются одинаково"},
+ {"tool": "export", "args": {"sources": ["${doc:Держатель_ОМТ-02.000.cdw}", "${doc:Стержень_ОМТ-02.001.cdw}", "${doc:Опора_ОМТ-02.002.cdw}", "${doc:Держатель_ОМТ-02.000.spw}"], "formats": ["pdf"], "out_dir": "${work}/release/bydes", "name_by": "designation", "manifest": true, "wait_s": 90}, "allow_error": true, "note": "В5: то же, имена по обозначению"},
+ {"tool": "kompas_status", "args": {}}
+]

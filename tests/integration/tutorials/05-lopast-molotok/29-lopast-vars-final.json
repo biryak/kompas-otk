@@ -1,0 +1,12 @@
+[
+ {"tool": "variables_set", "args": {"doc": "${doc:Лопасть.m3d}", "items": [{"name": "L", "value": 260}, {"name": "Diam", "value": 380}]}, "allow_error": true, "note": "Л25: L=260, Diam=380"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["variables", "mass", "bbox", "errors"]}, "note": "что изменилось"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Лопасть.m3d}", "items": [{"name": "L", "value": 200}, {"name": "Diam", "value": 500}]}, "allow_error": true, "note": "Л26: вернуть"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree", "variables", "mass", "bbox", "errors", "properties", "bodies", "holes", "review"]}, "note": "итог"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Лопасть.m3d}"}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Лопасть.m3d}", "view": "iso", "fit": true, "save_to": "${work}/lopast-iso.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Лопасть.m3d}"}, "note": "Л27: сохранить"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Лопасть.m3d}"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Лопасть_результат.m3d}"}, "allow_error": true, "note": "образец — без сохранения"},
+ {"tool": "doc_list", "args": {}}
+]

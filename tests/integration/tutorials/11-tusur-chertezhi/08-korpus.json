@@ -1,0 +1,12 @@
+[
+ {"tool": "aux_plane", "args": {"doc": "${doc:Корпус.m3d}", "kind": "offset", "base": "ZX", "offset": 250, "name": "Пл_верх_250"}, "as": "pl1"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "${pl1.created[0]}", "name": "Эскиз_K96", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 48}], "dimensions": [{"type": "diameter", "of": "e0", "var": "kr_K"}]}, "as": "s3", "note": "K=96"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s3.created[0]}", "op": "cut", "depth": 17, "direction": "reverse", "name": "Расточка_K96_B17"}, "allow_error": true, "note": "B=17"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s3.created[0]}", "op": "cut", "depth": 17, "direction": "normal", "name": "Расточка_K96_B17"}, "allow_error": true, "note": "запасной вариант направления"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Корпус.m3d}", "kind": "offset", "base": "ZX", "offset": 233, "name": "Пл_дно_233"}, "as": "pl2"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "${pl2.created[0]}", "name": "Эскиз_ромб_D50", "parametric": false, "entities": [{"type": "polyline", "closed": true, "points": [[25, 0], [0, 25], [-25, 0], [0, -25]]}]}, "as": "s4", "note": "ромб по описанной окружности Ø50 - ломаной"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s4.created[0]}", "op": "cut", "depth": 20, "direction": "reverse", "name": "Вырез_ромб_20"}, "allow_error": true},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s4.created[0]}", "op": "cut", "depth": 20, "direction": "normal", "name": "Вырез_ромб_20"}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 75, "extreme": "min_y", "expect_count": 1}, "as": "e1"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Корпус.m3d}", "kind": "fillet", "edges": ["${e1.candidates[0].topo}"], "size": 40, "name": "Скругление_R40"}, "pass_failed": true}
+]

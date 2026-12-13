@@ -1,0 +1,15 @@
+[
+ {"tool": "doc_open", "args": {"path": "${tutorials}/Приемы_работы_в_КОМПАС-3D/2.Контактный_элемент/Результат/Контактный_элемент_АБВГ.152.spw"}, "as": "s"},
+ {"tool": "view_capture", "args": {"doc": "${s.document.doc}", "fit": true, "size": 1000, "save_to": "${work}/calls/sample-spw.png"}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${s.document.doc}", "fit": false, "size": 1000, "save_to": "${work}/calls/sample-spw-nofit.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${s.document.doc}"}},
+ {"tool": "doc_open", "args": {"path": "${work}/Контакт.m3d"}, "as": "p", "note": "итог: моя деталь, только чтение"},
+ {"tool": "embodiment", "args": {"doc": "${p.document.doc}", "action": "list"}},
+ {"tool": "doc_close", "args": {"doc": "${p.document.doc}"}},
+ {"tool": "doc_open", "args": {"path": "${work}/Контактный_элемент.a3d"}, "as": "a", "note": "итог: моя сборка, только чтение"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "list"}},
+ {"tool": "asm_bom", "args": {"doc": "${a.document.doc}", "embodiments": "all"}},
+ {"tool": "doc_close", "args": {"doc": "${a.document.doc}"}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

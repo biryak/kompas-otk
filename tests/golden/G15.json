@@ -1,0 +1,5 @@
+{"id": "G15", "stage": "MVP",
+ "task": "Импорт STEP в дюймах через doc_open: исходные единицы в ответе, габарит в мм верен.",
+ "test": "tests/integration/test_import.py::test_import[box_inch.stp-inch-size1]",
+ "expect": {"source_units": ["inch"], "bbox_mm": [2540, 1524, 508]},
+ "criteria": {"bbox_abs_mm": 0.01, "volume_rel": 1e-6, "source_unchanged": true}}

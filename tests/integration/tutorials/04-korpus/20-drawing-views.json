@@ -1,0 +1,10 @@
+[
+ {"tool": "kompas_status", "args": {"workflow": "make_drawing"}, "allow_error": true, "note": "сценарий сервера для чертежа"},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "шаг 24: чертёж A3, горизонтальный"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Корпус.m3d", "views": ["front", "left"], "scale": 1, "x": 90, "y": 215, "gap": 40}, "as": "v", "note": "шаг 25: виды спереди и слева, 1:1"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Корпус.cdw"}, "as": "ds"},
+ {"tool": "drw_add_section", "args": {"doc": "${ds.document.doc}", "base_view": 2, "kind": "cut_view", "line": [0, 75, 0, -62], "letter": "А", "x": 90, "y": 85}, "as": "s", "allow_error": true, "note": "шаги 26-27: вместо местного разреза - фронтальный разрез А-А по оси резьбового отверстия, линия на виде слева"},
+ {"tool": "inspect_model", "args": {"doc": "${ds.document.doc}", "sections": ["tree"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${ds.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/korpus-drw-1.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${ds.document.doc}"}}
+]

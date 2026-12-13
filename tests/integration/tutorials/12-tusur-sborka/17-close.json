@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборка.a3d}", "sections": ["mass", "review"]}},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Сборка.a3d}"}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

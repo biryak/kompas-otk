@@ -1,0 +1,5 @@
+[
+ {"tool": "doc_save", "args": {"doc": "${doc:Втулка.m3d}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["mass", "bbox", "properties", "review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Втулка.m3d}", "view": "iso", "fit": true, "size": 800, "save_to": "${work}/model-vtulka.png"}}
+]

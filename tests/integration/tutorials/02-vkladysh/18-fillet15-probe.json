@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[5].obj}", "expect_count": 14}, "as": "g", "note": "рёбра проточки после R3"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [60.0, 71.528771, 22.552935], "curve_type": "line", "length_mm": 12.5}, "as": "g_4", "note": "Т.6: g.candidates[4] of the pass, by its geometry"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "fillet", "size": 1.5, "edges": ["${g_4.candidates[0].topo}"]}, "as": "f15", "allow_error": true, "note": "шаг 16 (проба): R1.5 на ОДНОМ ребре цепочки (дно/стенка x=60) - продолжит ли сервер по касательным"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${f15.created[0]}"}, "allow_error": true, "note": "грани R1.5 от одного ребра"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "errors"]}}
+]

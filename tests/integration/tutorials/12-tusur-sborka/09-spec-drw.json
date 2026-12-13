@@ -1,0 +1,10 @@
+[
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборка.a3d}", "view": "iso", "fit": true, "size": 900, "save_to": "${work}/asm-iso.png"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборка.a3d}", "view": "front", "fit": true, "size": 900, "save_to": "${work}/asm-front.png"}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Сборка.a3d}"}},
+ {"tool": "spec_create", "args": {"assembly": "${doc:Сборка.a3d}", "path": "${work}/Спецификация_Сборка_РТФ1.000000.000.spw"}, "as": "sp", "note": "связанная спецификация (раздел 3.3 урока); позиции ставит КОМПАС"},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "шаг: новый чертёж A3 горизонтально"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Сборочный чертеж_РТФ1.000000.000 СБ.cdw"}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "model_path": "${work}/Сборка.a3d", "views": ["front", "top"], "scale": 0.25, "x": 90, "y": 185, "gap": 25}, "as": "v", "note": "стандартные виды с модели 1:4, вид спереди и сверху"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-1-views.png"}}
+]

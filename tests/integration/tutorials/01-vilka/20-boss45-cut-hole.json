@@ -1,0 +1,10 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0], "extreme": "min_y", "expect_count": 1}, "as": "f1", "note": "шаг 32: круглая грань (Y=-6)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f1.candidates[0].topo}", "entities": [{"type": "circle", "id": "c", "xc": 0, "yc": 0, "r": 22.5}], "constraints": [{"type": "fix", "a": "c:center"}], "dimensions": [{"type": "diameter", "of": "c", "var": "D45"}]}, "as": "s6", "note": "шаг 32: окружность d45"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s6.created[0]}", "depth": 25}, "as": "e6", "note": "шаг 33: на расстояние 25 от тела"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "f2", "note": "шаг 34: торец бобышки проушины (X=46)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f2.candidates[0].topo}", "entities": [{"type": "circle", "id": "c", "xc": 0, "yc": -54, "r": 12}], "constraints": [{"type": "fix", "a": "c:center"}], "dimensions": [{"type": "diameter", "of": "c", "var": "D24"}]}, "as": "s7", "note": "шаг 34: окружность d24 в центре бобышки (координатами)"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s7.created[0]}", "op": "cut", "through": true}, "as": "e7", "allow_error": true, "note": "шаг 35: вырезать через всё"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["bbox", "mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 12}, "note": "проверка: прорезаны ли обе проушины"}
+]

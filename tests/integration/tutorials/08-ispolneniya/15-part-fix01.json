@@ -1,0 +1,8 @@
+[
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 1}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[3].obj}"}, "note": "Эскиз:3 при H = 5: что стало с дугой"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Контакт.m3d}", "into": "${t.tree[3].obj}", "constraints": [{"type": "coincident", "a": "e2:center", "b": "e1:start"}]}, "allow_error": true, "note": "доопределить: центр дуги — в начале координат"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[3].obj}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "embodiment", "sketches"]}}
+]

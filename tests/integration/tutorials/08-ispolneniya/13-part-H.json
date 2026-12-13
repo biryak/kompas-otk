@@ -1,0 +1,16 @@
+[
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 0}, "note": "шаг Д8: текущим базовое"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment"]}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 5}]}, "allow_error": true, "note": "шаг Д9: H = 5 в базовом"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 1}, "note": "шаг Д10: текущим -01"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "properties", "embodiment"]}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 4}]}, "allow_error": true, "note": "проба: своё значение H = 4 в -01 (в уроке оно там 4 до создания ссылки)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 0}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "properties", "embodiment"]}, "note": "базовое после правки H в -01"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 1}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "expr": "АБВГ.152.04|H"}]}, "allow_error": true, "note": "шаг Д11: ссылка H на H базового исполнения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "properties", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}}
+]

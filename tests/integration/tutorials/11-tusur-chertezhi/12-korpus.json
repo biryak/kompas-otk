@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Корпус.m3d}", "kind": "circular", "features": ["${t.tree[16].obj}", "${t.tree[17].obj}", "${t.tree[23].obj}"], "axis": "Y", "count": 4, "name": "Массив_ножек_4"}, "allow_error": true, "note": "в уроке - массив по сетке 2x2 через 220"},
+ {"tool": "part_set_properties", "args": {"doc": "${doc:Корпус.m3d}", "marking": "РТФ1.000000.001", "name": "Корпус", "material_id": "md-9d75fc35"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["mass", "bbox", "properties", "holes", "review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус.m3d}", "view": "iso", "fit": true, "size": 800, "save_to": "${work}/model-korpus.png"}}
+]

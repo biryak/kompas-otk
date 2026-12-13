@@ -1,0 +1,16 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}, "note": "что на чертеже после окна «Перестроить чертеж?»"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "view": 2, "dimensions": [{"kind": "thread", "center": [0, 0, 20], "thread": "M6", "thread_tolerance": "7h"}]}, "allow_error": true, "note": "Ч5: обозначение резьбы на виде сбоку (ожидаю отказ: пробел 7 урока 4)"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "lines": ["Неуказанные предельные отклонения размеров H14, h14, ±IT14/2."], "general_roughness": {"text": "Ra 6,3", "method": "removal", "add_sign": true}}, "allow_error": true, "note": "Ч6-Ч7: неуказанная шероховатость и ТТ (значения - из файла-образца урока)"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {"material": "Круг $d6-h11 ГОСТ 7417-75;40X13-Т ГОСТ 5949-75$"}}, "allow_error": true, "note": "Ч4: материал дробью (ожидаю отказ: графа из модели)"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {"mass": "25,44 г"}}, "allow_error": true, "note": "Ч4: масса в граммах (ожидаю отказ: графа из модели, настройки единиц нет)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "sections": ["review"]}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {}}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sterzhen-3.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Стержень_ОМТ-02.001.m3d}"}, "allow_error": true, "note": "закрываю копию модели Стержня (открывал только на чтение)"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

@@ -1,0 +1,12 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Стержень_ОМТ-02.001.m3d"}, "as": "p", "note": "модель Стержня (копия), только чтение: есть ли резьба"},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "sections": ["tree", "properties", "mass", "holes", "review"]}, "allow_error": true},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "view": 2, "dimensions": [{"kind": "linear", "p1": [3, 0, 0], "p2": [39.5, 0, 83], "orientation": "vertical", "offset": -30}, {"kind": "linear", "p1": [-3, 0, 73], "p2": [40, 0, 77.5], "orientation": "horizontal", "offset": 15}, {"kind": "radius", "center": [7, 0, 73], "radius": 4, "angle": 315}, {"kind": "linear", "p1": [-3, 0, 0.5], "p2": [3, 0, 0.5], "orientation": "horizontal", "offset": -12, "prefix": "М"}, {"kind": "linear", "p1": [-3, 0, 0], "p2": [-3, 0, 45], "orientation": "vertical", "offset": -12, "suffix": "min"}, {"kind": "linear", "p1": [3, 0, 0.5], "p2": [2.5, 0, 0], "orientation": "vertical", "offset": 12, "suffix": "×45° 2 фаски"}]}, "as": "dm", "allow_error": true, "note": "Ч5: размеры на виде снизу (команды Авторазмер нет: точки считаю сам)"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "view": 2, "dimensions": [{"kind": "thread", "center": [0, 0, 20], "thread": "M6", "thread_tolerance": "7h"}]}, "allow_error": true, "note": "Ч5: обозначение резьбы на виде сбоку (ожидаю отказ: пробел 7 урока 4)"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "lines": ["Неуказанные предельные отклонения размеров H14, h14, ±IT14/2."], "general_roughness": {"text": "Ra 6,3", "method": "removal", "add_sign": true}}, "allow_error": true, "note": "Ч6-Ч7: неуказанная шероховатость и ТТ (значения - из файла-образца урока)"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {"material": "Круг $d6-h11 ГОСТ 7417-75;40X13-Т ГОСТ 5949-75$"}}, "allow_error": true, "note": "Ч4: материал дробью (ожидаю отказ: графа из модели)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "sections": ["review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sterzhen-3.png"}, "pass_failed": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}},
+ {"tool": "doc_close", "args": {"doc": "${p.document.doc}"}, "allow_error": true}
+]

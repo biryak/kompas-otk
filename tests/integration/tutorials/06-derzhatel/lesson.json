@@ -1,0 +1,9 @@
+{
+ "inputs": [
+  "Азбука_КОМПАС-3D/5.Держатель/Стержень_ОМТ-02.001.m3d",
+  "Азбука_КОМПАС-3D/5.Держатель/Опора_ОМТ-02.002.m3d",
+  "Азбука_КОМПАС-3D/5.Держатель/Гайка_2.М6-6H_ГОСТ_3032-76.m3d"
+ ],
+ "updated": "03.12.2026: since 0eec132 (01.12) select(created_by=<component>) reads normal and extreme in ASSEMBLY coordinates, as its description says; the pass gave them in the nut's own axes. 17-nut-coincident[1]: the nut's seat [0, -1, 0] is [0, 0, -1] in the assembly (the nut as inserted: its -Y along -Z); 18, 20, 21, 22: the wing face's normal is the nut's z_axis read from its placement just before (it turns with the angle mates). Bisect: the replay went red at 0eec132",
+ "known_differences": "against the pass, by tools/tutorials/diverge.py on 03.12.2026 (the server answers more than in the pass, the calls are allowed to differ): 21-angle-probe3[1], 22-angle-probe4[1] - nothing to delete, the server removes a mate KOMPAS rejected itself; 32-drw-sterzhen-dims[3..5] - the pass hit a modal window, the replay gets the calls' own answers; drw_tech_requirements of 34, 40, 53 is done where the pass's did not verify; 52-drw-sb-finish[0] doc_open opens where the pass's timed out; select counts edges of the body only (11[1], 12[3])"
+}

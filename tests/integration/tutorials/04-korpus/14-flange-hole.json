@@ -1,0 +1,13 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 23, "extreme": "max_y", "expect_count": 1}, "as": "cav", "allow_error": true, "note": "грань полости Ø46 (вертикальная)"},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Корпус.m3d}", "kind": "thread", "face": "${cav.candidates[0].topo}", "thread": "M42x2", "name": "проба_резьба_на_D46"}, "as": "tp", "allow_error": true, "note": "проба: условная резьба М42х2 на грани Ø46 (диаметр не D1) - что ответит"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "holes", "errors"]}, "as": "t0"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "fr", "note": "шаг 17: торец правого фланца x=65"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "${fr.candidates[0].topo}", "name": "Эскиз_отв_фланца_D10_5", "entities": [{"type": "circle", "id": "k", "xc": 40, "yc": 0, "r": 5.25}], "constraints": [{"type": "fix", "a": "k:center"}], "dimensions": [{"type": "diameter", "of": "k", "var": "DH"}]}, "as": "s6", "note": "шаг 17: окружность Ø10,5 на расстоянии 40 от начала координат по горизонтали эскиза"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s6.created[0]}", "op": "cut", "depth": 12, "name": "Отв_фланца_D10_5"}, "as": "c6", "allow_error": true, "note": "шаг 18: вырезать до внутренней грани фланца - глубина числом 12"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 5.25}, "allow_error": true, "note": "где встало отверстие"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [-1, 0, 0], "extreme": "min_x", "expect_count": 1}, "as": "fl", "note": "проба: торец левого фланца x=-65"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Корпус.m3d}", "face": "${fl.candidates[0].topo}", "at": [40, 0], "diameter": 10.5, "depth": 12, "end": "flat", "name": "проба_отв_at_40_0"}, "as": "ph", "allow_error": true, "note": "проба: part_hole(at=[40,0]) на торце, не параллельном XY - куда встанет"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "holes", "mass", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}}
+]

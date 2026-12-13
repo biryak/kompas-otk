@@ -1,0 +1,5 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {"workflow": "make_drawing", "workflow_args": {"model": "x.m3d"}}, "allow_error": true}
+]

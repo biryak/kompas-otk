@@ -1,0 +1,15 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${im.mates[5].obj}"}, "as": "ia"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "${ia.variables[1].name}", "obj": "${im.mates[5].obj}", "expr": "Alpha"}]}, "note": "шаг 22: угол = Alpha (Alpha сейчас 0)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables"]}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 90}, {"name": "Delta", "value": 25}]}, "note": "шаг 23: Alpha=90, Delta=25"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables"]}},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${im.mates[1].obj}", "exclude": true}, "allow_error": true, "note": "шаг 13: исключить из расчёта Параллельность"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "review"]}, "note": "видно ли исключённое сопряжение и свободу Опоры"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${im.mates[1].obj}", "exclude": false}, "allow_error": true, "note": "шаг 13: включить обратно"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${im.mates[2].obj}"}, "as": "id"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "${id.variables[1].name}", "obj": "${im.mates[2].obj}", "expr": "Delta-86"}]}, "note": "шаги 24-25: производного размера нет; его выражение Delta-13 записано прямо в переменную сопряжения (у меня (Delta-13)-73)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables", "mass", "bbox"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

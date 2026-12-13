@@ -1,0 +1,9 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "spec_create", "args": {"assembly": "${doc:Контактный_элемент.a3d}", "path": "${work}/Контактный_элемент_АБВГ.152.spw"}, "as": "s", "allow_error": true, "note": "шаг Ч15: спецификация по сборке с исполнениями"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент_АБВГ.152.spw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Контактный_элемент_АБВГ.152.spw}", "cells": {}}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Контактный_элемент_АБВГ.152.spw}", "fit": true, "size": 1000, "save_to": "${work}/calls/spw-1-created.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}}
+]

@@ -1,0 +1,15 @@
+[
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}", "cells": {}}, "note": "чтение основной надписи"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}", "sections": ["review"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}"}},
+ {"tool": "export", "args": {"sources": ["${doc:Втулка_РТФ1.000000.003.cdw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Втулка_РТФ1.000000.003.cdw}"}},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A4"}, "as": "d", "note": "ЛР2 4: Пружина, А4"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Пружина_РТФ1.000000.002.cdw"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "plane": "XY", "parametric": false, "entities": [{"type": "line", "x1": 50, "y1": 100, "x2": 150, "y2": 100}]}, "allow_error": true, "note": "проба: вспомогательная прямая/отрезок на чертеже"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "view": 1, "dimensions": [{"p1": [0, 0, 0], "p2": [50, 0, 0]}]}, "allow_error": true, "note": "проба: размер без ассоциативного вида"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "cells": {"name": "Пружина", "designation": "РТФ1.000000.002"}}, "allow_error": true, "note": "наименование и обозначение из урока (не фамилии)"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "lines": ["1. Направление навивки правое.", "2. Число рабочих витков n = 4.", "3. Число витков полное n1 = 5.", "4. * Размеры и параметры для справок."]}, "allow_error": true, "note": "надпись над основной надписью - через ТТ"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "fit": true, "size": 1000, "save_to": "${work}/pruzhina-1.png"}}
+]

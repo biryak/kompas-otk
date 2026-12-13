@@ -1,0 +1,5 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "sections": ["review"]}, "allow_error": true, "note": "И19: на чертеже 1 (Стержень), 2 (Опора), 3 (Гайка); в спецификации 1 Опора, 2 Стержень, 5 Гайка"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sb-2-after-change.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}}
+]

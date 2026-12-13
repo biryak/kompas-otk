@@ -1,0 +1,6 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Пластина.m3d}", "into": "${t.tree[1].obj}", "constraints": [{"type": "fix", "a": "el.0:start"}]}, "allow_error": true, "note": "проба: закрепить вершину уже нарисованного эллипса дописывающим вызовом"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Пластина.m3d}", "into": "${t.tree[1].obj}", "constraints": [{"type": "fix", "a": "e28:start"}]}, "allow_error": true, "note": "проба: то же по номеру объекта"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "errors", "sketches"]}}
+]

@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[-1].obj}", "delete": true}, "note": "эскиз на грани удалить: вырез от него уходит наружу, направления у part_revolve нет"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вкладыш.m3d}", "plane": "${t.tree[3].obj}", "name": "Эскиз_проточка", "entities": [{"type": "polyline", "id": "g", "closed": true, "points": [[53, 90], [53, 63], [76.390368, 63], [95.295941, 90], [86.750519, 90], [74.146783, 72], [60, 72], [60, 90]]}]}, "as": "s2", "note": "шаги 10-12 (обход): тот же контур на плоскости под углом (дно проточки)"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Вкладыш.m3d}", "sketch": "${s2.created[0]}", "axis": "X", "angle": 5, "op": "cut", "name": "Проточка"}, "as": "r2", "allow_error": true, "note": "шаг 13: вырезать вращением на 5 от плоскости к грани"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${r2.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${r2.created[0]}"}, "allow_error": true, "note": "грани проточки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

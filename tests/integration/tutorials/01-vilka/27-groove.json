@@ -1,0 +1,6 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0]}, "as": "f", "note": "шаг 45: кольцевая грань Y=-31 - теперь только по месту в списке (extreme даёт торец бобышки)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f.candidates[3].topo}", "entities": [{"type": "circle", "id": "c", "xc": 15.909903, "yc": 15.909903, "r": 3.5}], "constraints": [{"type": "fix", "a": "c:center"}], "dimensions": [{"type": "diameter", "of": "c", "var": "D7k"}]}, "as": "s9", "note": "шаги 45-47: окружность d7 на проекции ребра d45 под 45 град. - центр посчитан вручную"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s9.created[0]}", "op": "cut", "depth": 25}, "as": "e9", "allow_error": true, "note": "шаг 48: вырез «до объекта» нечем; глубина 25 до грани Y=-6"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}}
+]

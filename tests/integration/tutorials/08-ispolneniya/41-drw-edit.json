@@ -1,0 +1,13 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:}", "view": 2, "angle": 180, "name": "Рис.1"}, "allow_error": true, "note": "шаг Ч4, Ч7: угол 180, имя Рис.1"},
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:}", "view": 2, "x": 90, "y": 150}, "allow_error": true, "note": "развести виды"},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:}", "model_path": "${work}/Контактный_элемент.a3d", "views": ["front", "top"], "scale": 2.5, "x": 200, "y": 220}, "allow_error": true, "note": "шаг Ч6: виды исполнений -01, -02 — выбора исполнения нет; проба второго набора видов"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:}"}},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:}", "view": 2, "dimensions": [{"kind": "linear", "p1": [-12, 10, 0], "p2": [0, 10, 30], "orientation": "vertical", "offset": -15}, {"kind": "linear", "p1": [-12, 10, 0], "p2": [5, 5, 25], "orientation": "horizontal", "offset": 15}]}, "allow_error": true, "note": "шаг Ч13: размеры 30 и 17"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:}", "cells": {}}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:}", "cells": {"designation": "АБВГ.152 СБ", "mass": "См. табл."}}, "allow_error": true, "note": "шаг Ч14: код СБ и масса «См. табл.»"},
+ {"tool": "doc_save", "args": {"doc": "${doc:}", "path": "${work}/Контактный_элемент.cdw"}, "as": "sv"},
+ {"tool": "view_capture", "args": {"doc": "${sv.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/drw-1.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}}
+]

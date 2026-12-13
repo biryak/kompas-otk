@@ -1,0 +1,11 @@
+[
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A4"}, "as": "a", "note": "проба: пустой A4 (sheet_format задан), только ТТ"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${a.document.doc}", "lines": ["1 *Размеры для справок.", "2 Общие допуски по ГОСТ 30893.1 - т."]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${a.document.doc}", "fit": true, "size": 800, "save_to": "${work}/calls/probe-tt-a4.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${a.document.doc}", "discard_changes": true}, "allow_error": true},
+ {"tool": "doc_create", "args": {"kind": "drawing"}, "as": "b", "note": "проба: чертёж по шаблону (без sheet_format), только ТТ"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${b.document.doc}", "lines": ["1 *Размеры для справок.", "2 Общие допуски по ГОСТ 30893.1 - т."]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${b.document.doc}", "fit": true, "size": 800, "save_to": "${work}/calls/probe-tt-default.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${b.document.doc}", "discard_changes": true}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

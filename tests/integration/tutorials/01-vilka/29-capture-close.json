@@ -1,0 +1,9 @@
+[
+ {"tool": "view_capture", "args": {"doc": "${doc:Вилка.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/vilka-iso.png"}, "allow_error": true, "note": "картинка построенной детали"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вилка_результат.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/sample-iso.png"}, "allow_error": true, "note": "картинка образца"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["review"]}, "allow_error": true, "note": "ревизия построенной детали"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Вилка.m3d}"}, "allow_error": true, "note": "закрыть свою деталь (сохранена)"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Вилка_результат.m3d}"}, "allow_error": true, "note": "закрыть образец без сохранения"},
+ {"tool": "doc_list", "args": {}}
+]

@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "save": true}, "note": "СБ сохранить и закрыть перед правками моделей"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "spec_create", "args": {"assembly": "${doc:Держатель_ОМТ-02.000.a3d}", "path": "${work}/probe/spec-probe-1.spw"}, "allow_error": true, "note": "проба: новая спецификация по той же открытой сборке после смены раздела Гайки"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

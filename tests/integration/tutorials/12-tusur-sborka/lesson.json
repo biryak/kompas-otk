@@ -1,0 +1,11 @@
+{
+ "inputs": [],
+ "needs": "11-tusur-chertezhi",
+ "from_needed": [
+  "Втулка.m3d",
+  "Корпус.m3d",
+  "Ось.m3d",
+  "Гайка.m3d"
+ ],
+ "left_out": "03-vtulka-pocket2[1]: the pass deleted the empty cut the old server left after KOMPAS refused it; since wave П the refused cut is rolled back, and the same tree index is another feature"
+}

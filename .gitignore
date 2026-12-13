@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+spikes/results/*.png
+dist/
+build/
+
+# CI by-products
+*.log
+
+# KOMPAS backup and lock files next to fixtures
+*.bak
+~$*
+
+# local sandbox scratch (tests run with LOCALAPPDATA/USERPROFILE/DSH_HOME redirected here)
+.gt-tmp/
+
+# the owner's local downloads and helper scripts (never published)
+/downloads/

@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[1].obj}", "surface_type": "plane", "normal": [0, 0, 1], "extreme": "max_z", "expect_count": 1}, "as": "ot", "note": "верхний торец Опоры (вместо смещённой плоскости Опоры: её дескриптора нет)"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "edge", "created_by": "${im.components[0].obj}", "curve_type": "circle", "radius_mm": 3, "expect_count": 1}, "as": "se_bad", "allow_error": true, "note": "кромка Стержня на границе сгиба (z=73) - одним запросом"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "edge", "created_by": "${im.components[0].obj}", "curve_type": "circle", "radius_mm": 3}, "as": "se", "note": "то же без expect_count: беру кандидата с z=73 по списку"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "distance", "obj1": "${ot.candidates[0].topo}", "obj2": "${se.candidates[0].topo}", "value": 10}, "as": "m2", "allow_error": true, "note": "шаг 11: на расстоянии 10 от границы сгиба (кромка вместо вершины траектории)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im2"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${m2.created[0]}"}, "allow_error": true, "note": "переменные сопряжения На расстоянии"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[1].obj}", "surface_type": "plane", "normal": [0, 1, 0], "extreme": "max_y", "expect_count": 1}, "as": "os", "allow_error": true, "note": "боковая плоская грань Опоры, параллельная её ZX"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "parallel", "obj1": "${os.candidates[0].topo}", "obj2": "ZX"}, "as": "m3", "allow_error": true, "note": "шаг 12: параллельность (грань Опоры - плоскость ZX сборки)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

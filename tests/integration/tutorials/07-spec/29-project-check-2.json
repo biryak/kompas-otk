@@ -1,0 +1,5 @@
+[
+ {"tool": "project_check", "args": {"root": "${work}", "wait_s": 90}, "as": "j", "note": "И14: комплект после изменения, чертежи закрыты и не перестроены"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Пластина.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 5, "expect_count": 6}, "allow_error": true, "note": "шесть цилиндров Ø10 после изменения 2: ждём радиус 42 от оси Y"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[2].obj}", "sections": []}, "note": "переменные выдавливания"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[4].obj}", "sections": []}, "note": "переменные выреза"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[5].obj}", "sections": []}, "note": "круговой массив"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[9].obj}", "sections": []}, "note": "массив по сетке, второе направление"}
+]

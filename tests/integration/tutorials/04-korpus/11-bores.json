@@ -1,0 +1,12 @@
+[
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "ZY", "name": "Эскиз_отв_сквозное_D46", "entities": [{"type": "circle", "id": "k", "xc": 0, "yc": 0, "r": 23}], "constraints": [{"type": "fix", "a": "k:center"}], "dimensions": [{"type": "diameter", "of": "k", "var": "DB1"}]}, "as": "s3", "note": "шаг 12: эскиз 3 на плоскости ZY, окружность Ø46 в начале координат"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s3.created[0]}", "op": "cut", "through": true, "direction": "both", "name": "Отв_сквозное_D46"}, "as": "c3", "allow_error": true, "note": "шаг 13: вырезать через всё в обе стороны"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${c3.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "ZX", "name": "Эскиз_полость_D46", "entities": [{"type": "circle", "id": "k", "xc": 0, "yc": 0, "r": 23}], "constraints": [{"type": "fix", "a": "k:center"}], "dimensions": [{"type": "diameter", "of": "k", "var": "DB2"}]}, "as": "s4", "note": "шаг 14: эскиз 4, окружность Ø46; в тексте урока плоскость XY, взята ZX (иначе вырез на 38 идёт вдоль Z)"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s4.created[0]}", "op": "cut", "depth": 38, "name": "Полость_D46_гл38"}, "as": "c4", "allow_error": true, "note": "шаг 15: вырезать на 38"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${c4.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0]}, "allow_error": true, "note": "где дно полости: ждём y=38"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 1, 0]}, "allow_error": true, "note": "или вырез ушёл вниз"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["mass", "bbox", "errors", "sketches"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}}
+]

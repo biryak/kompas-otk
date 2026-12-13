@@ -1,0 +1,12 @@
+[
+ {"tool": "doc_list", "args": {}, "note": "что открыто до начала"},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "шаг 1: новая деталь"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "name": "Вкладыш"}, "note": "шаг 1: наименование из урока (обозначения в уроке нет)"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Вкладыш.m3d"}, "as": "sv", "note": "шаг 1: сохранить под именем Вкладыш"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "XY", "name": "Эскиз_профиль", "entities": [{"type": "polyline", "id": "c", "closed": true, "points": [[0, 85], [25, 85], [25, 87.5], [105, 87.5], [105, 85], [150, 85], [150, 42.5], [80, 42.5], [80, 65], [0, 65]]}], "constraints": [{"type": "collinear", "a": "c.0", "b": "c.4"}, {"type": "fix", "a": "c.0:start"}], "dimensions": [{"type": "horizontal", "a": "c.0:start", "b": "c.5:start", "var": "L"}, {"type": "length", "of": "c.0", "var": "L1"}, {"type": "length", "of": "c.4", "var": "L2"}, {"type": "length", "of": "c.8", "var": "L3"}, {"type": "length", "of": "c.1", "var": "S"}, {"type": "length", "of": "c.9", "var": "T"}, {"type": "vertical", "a": "c.6:start", "b": "c.2:start", "var": "H"}]}, "as": "s1", "note": "шаги 3-6: замкнутая ломаная из 10 отрезков на XY, размеры 150, 25, 45, 80, 2.5, 20, 45; выравнивание точек 1 и 2 - collinear; привязка к началу координат - fix"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${s1.created[0]}", "sections": []}, "note": "состояние эскиза"},
+ {"tool": "part_revolve", "args": {"doc": "${sv.document.doc}", "sketch": "${s1.created[0]}", "axis": "X", "angle": 45}, "as": "r1", "allow_error": true, "note": "шаг 7: вращение на 45 вокруг X; параметра 'симметрично' нет - смотрим, куда ляжет"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${r1.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "sections": ["tree", "bbox", "mass", "variables", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${sv.document.doc}"}}
+]

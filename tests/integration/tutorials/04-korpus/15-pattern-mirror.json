@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[14].obj}", "delete": true}, "note": "убрать пробное отверстие"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Корпус.m3d}", "kind": "circular", "features": ["${t.tree[13].obj}"], "axis": "X", "count": 6, "name": "Массив_отв_фланца_6"}, "as": "pt", "allow_error": true, "note": "шаг 19: массив по концентрической сетке, ось X, 6 шт., 360°"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Корпус.m3d}", "kind": "mirror", "features": ["${pt.created[0]}"], "plane": "ZY", "name": "Зеркало_отв_фланцев"}, "as": "mr", "allow_error": true, "note": "шаг 20: зеркальный массив кругового массива относительно ZY"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "mass", "errors", "holes"]}},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 5.25}, "allow_error": true, "note": "сколько отверстий Ø10,5 и где"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 30}, "allow_error": true, "note": "шаг 21: рёбра стыка фланцев с цилиндром"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "other"}, "allow_error": true, "note": "шаг 21: ребро стыка патрубка с цилиндром"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}}
+]

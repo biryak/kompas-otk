@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "errors", "review"]}, "as": "t", "note": "после D_head=60: что говорит ревизия"},
+ {"tool": "select", "args": {"doc": "${doc:Пластина.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 5, "expect_count": 6}, "allow_error": true, "note": "сколько отверстий Ø10 осталось в материале (было 6)"},
+ {"tool": "select", "args": {"doc": "${doc:Пластина.m3d}", "kind": "face", "created_by": "${t.tree[9].obj}"}, "allow_error": true, "note": "грани второго ряда окон"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Пластина.m3d}", "view": "top", "fit": true, "size": 1200, "save_to": "${work}/calls/plastina-D60.png"}, "allow_error": true},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"D_head": 100}}, "allow_error": true, "note": "вернуть 100"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bodies", "errors", "sketches"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Пластина.m3d}", "view": "top", "fit": true, "size": 1200, "save_to": "${work}/calls/plastina-R110-H12.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Пластина.m3d}"}}
+]

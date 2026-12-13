@@ -1,0 +1,15 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.cdw", "read_only": false}, "as": "o", "note": "Ч18: открываю чертёж после правки и сохранения сборки [Т.6: in the pass it timed out on «Перестроить чертеж?» and the drawing opened anyway; the server answers it now — the call runs, the file stops as the pass's did]", "pass_failed": "run"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${o.document.doc}", "sections": ["review"]}, "note": "видит ли ревизия, что чертёж устарел"},
+ {"tool": "drw_rebuild", "args": {"doc": "${o.document.doc}"}, "as": "rb", "allow_error": true, "note": "Ч18: перестроить чертёж по изменённой сборке"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sb-2-rebuilt.png"}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "cells": {"designation": "ОМТ-02.000 СБ", "name": "Держатель\nСборочный чертеж"}}, "allow_error": true, "note": "Ч20: код документа СБ и наименование документа (ожидаю отказ: графы из модели)"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "view": 2, "dimensions": [{"kind": "linear", "p1": [3, 0, 0], "p2": [39.5, 0, 83], "orientation": "vertical", "offset": -40, "suffix": "*"}, {"kind": "linear", "p1": [-16.1412, 0, 22.5], "p2": [40, 0, 77.5], "orientation": "horizontal", "offset": 15, "suffix": "*"}, {"kind": "linear", "p1": [39.5, 0, 77], "p2": [35, 0, 56], "orientation": "vertical", "offset": 15}]}, "allow_error": true, "note": "Ч22: размеры сборочного чертежа: 83*, 56*, 21"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "lines": ["1. *Размеры для справок.", "2. Неуказанные предельные отклонения размеров H14, h14, ±IT14/2."]}, "allow_error": true, "note": "Ч23: ТТ (текст - из файла-образца), номера строк вписаны вручную"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "sections": ["review"]}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "cells": {}}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sb-3-final.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

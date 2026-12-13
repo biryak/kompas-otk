@@ -1,0 +1,8 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Втулка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 40, "extreme": "max_y", "expect_count": 1}, "as": "e40"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Втулка.m3d}", "kind": "fillet", "edges": ["${e40.candidates[0].topo}"], "size": 10, "name": "Скругление_R10"}, "note": "R=10 (в уроке - скругление в эскизе)"},
+ {"tool": "select", "args": {"doc": "${doc:Втулка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 75, "extreme": "min_y", "expect_count": 1}, "as": "e75"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Втулка.m3d}", "kind": "chamfer", "edges": ["${e75.candidates[0].topo}"], "size": 5, "angle": 45, "name": "Фаска_5x45"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "ZX", "name": "Эскиз_D2", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 35}]}, "as": "s2", "note": "D2=70"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Втулка.m3d}", "sketch": "${s2.created[0]}", "depth": 50, "direction": "reverse", "name": "Бобышка_D70_H50"}, "as": "x2", "allow_error": true, "note": "H1=50"}
+]

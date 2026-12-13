@@ -1,0 +1,10 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "extreme": "min_y"}, "as": "ey", "allow_error": true, "note": "проба: сужает ли extreme выбор рёбер"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "direction": [0, 0, 1], "at": [-40, 0, 0]}, "as": "e", "note": "шаг 28: два наружных нижних ребра (X=±40, Y=0) - только по месту в списке"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "direction": [0, 0, 1], "at": [40, 0, 0]}, "as": "e2", "note": "шаг 28: два наружных нижних ребра (X=±40, Y=0) - только по месту в списке"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вилка.m3d}", "kind": "fillet", "size": 23, "edges": ["${e.candidates[0].topo}", "${e2.candidates[0].topo}"]}, "as": "r23", "allow_error": true, "note": "шаг 28: скругление R23"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0], "expect_count": 1}, "as": "fb", "allow_error": true, "note": "шаг 29: нижняя грань"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вилка.m3d}", "kind": "offset", "base": "${fb.candidates[0].topo}", "offset": 6}, "as": "pl", "allow_error": true, "note": "шаг 29: смещённая плоскость на 6"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вилка.m3d}", "measure": ["${pl.created[0]}", "ZX"]}, "allow_error": true, "note": "куда легла плоскость"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}}
+]

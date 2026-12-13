@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A4"}, "as": "d", "note": "лист A4 вертикальный"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Опора_вала.m3d", "views": ["front", "top"], "scale": 1, "x": 100, "y": 164, "gap": 8}, "as": "v", "note": "вид сверху + обязательный вид спереди, 1:1"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Опора_вала_MCP_1.cdw"}, "as": "ds"},
+ {"tool": "inspect_model", "args": {"doc": "${ds.document.doc}"}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${ds.document.doc}", "cells": {}, "refresh": false}, "allow_error": true}
+]

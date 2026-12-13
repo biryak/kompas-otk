@@ -1,0 +1,7 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0], "extreme": "min_y", "expect_count": 1}, "as": "f", "note": "шаг 42: кольцевая грань (Y=-31)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f.candidates[0].topo}", "entities": [{"type": "circle", "id": "c", "xc": 0, "yc": 16, "r": 3.5}], "constraints": [{"type": "fix", "a": "c:center"}], "dimensions": [{"type": "diameter", "of": "c", "var": "D7"}]}, "as": "s8", "note": "шаги 42-43: окружность d7 на радиусе 16 (осевую окружность d32 построить нечем - центр координатами)"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s8.created[0]}", "depth": 5}, "as": "e8", "allow_error": true, "note": "шаг 44: бобышка на 5"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0]}, "as": "fl", "note": "грани с нормалью -Y после бобышки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["bbox", "mass", "errors"]}}
+]

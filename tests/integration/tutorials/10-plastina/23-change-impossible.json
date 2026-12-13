@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "as": "t", "note": "до изменения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура до"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"D_head": 150}}, "allow_error": true, "note": "невозможное: диаметр головки 100 -> 150 (отрезки уходят выше лепестков, сопряжение R10 не существует)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура после"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true}
+]

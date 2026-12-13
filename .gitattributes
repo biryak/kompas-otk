@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.m3d binary
+*.a3d binary
+*.cdw binary

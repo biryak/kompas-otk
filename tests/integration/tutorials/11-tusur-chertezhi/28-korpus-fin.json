@@ -1,0 +1,9 @@
+[
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "view": 4, "dimensions": [{"p1": [62.188, 250, 0], "p2": [62.188, 230, 0], "orientation": "vertical", "offset": 16}, {"p1": [62.188, 250, 0], "p2": [62.188, 233.5, 0], "orientation": "vertical", "offset": 8}]}, "allow_error": true, "note": "глубина 20 и длина резьбы 16,5 на выносном элементе"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "view": 4, "dimensions": [{"p1": [53.812, 250, 0], "p2": [62.188, 250, 0], "orientation": "horizontal", "offset": 6, "prefix": "M10 ", "suffix": " 6 отв."}]}, "allow_error": true, "note": "проба: М10 линейным размером по отверстию"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "sections": ["review"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "fit": true, "size": 1400, "save_to": "${work}/korpus-5-final.png"}},
+ {"tool": "export", "args": {"sources": ["${doc:Корпус_РТФ1.000000.001.cdw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}"}}
+]

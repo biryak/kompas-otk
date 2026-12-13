@@ -1,0 +1,6 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Опора_вала_MCP_4.cdw}", "sections": ["review"]}, "allow_error": true, "note": "ревизия итогового листа"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Опора_вала_MCP_4.cdw}", "cells": {}, "refresh": false}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Опора_вала_MCP_4.cdw}", "save": true}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

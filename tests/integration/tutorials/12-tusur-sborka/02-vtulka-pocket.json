@@ -1,0 +1,8 @@
+[
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "ZX", "name": "Эскиз_полость_D2", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 35}], "dimensions": [{"type": "diameter", "of": "e0", "var": "vt_D2"}]}, "as": "s", "note": "ЛР1: D2=70 вырез на H1=50 от торца D96"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Втулка.m3d}", "sketch": "${s.created[0]}", "op": "cut", "depth": 50, "direction": "normal", "name": "Полость_D70_H50"}, "as": "x", "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "XY", "name": "Эскиз_ребро_верх", "parametric": false, "entities": [{"type": "line", "x1": 40, "y1": 100, "x2": 65, "y2": 69}]}, "as": "s2", "note": "ребро между бобышкой Ø80 и фланцем - принято"},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Втулка.m3d}", "kind": "rib", "sketch": "${s2.created[0]}", "thickness": 10, "name": "Ребро_10"}, "as": "rib", "allow_error": true},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Втулка.m3d}", "kind": "mirror", "features": ["${rib.created[0]}"], "plane": "ZY", "name": "Зеркало_ребра"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["mass", "bbox", "review"]}}
+]

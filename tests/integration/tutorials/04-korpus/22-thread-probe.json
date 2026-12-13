@@ -1,0 +1,10 @@
+[
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "пробный чертёж: размер резьбы на виде, где отверстие - окружность"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Корпус.m3d", "views": ["front", "top"], "scale": 1, "x": 150, "y": 205}, "as": "v"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Корпус - проба резьбы.cdw"}, "as": "ds"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${ds.document.doc}", "view": 2, "dimensions": [{"kind": "thread", "center": [0, 62, 0], "thread": "M42x2", "angle": 45}]}, "as": "dt", "allow_error": true, "note": "размер резьбы на виде сверху"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${ds.document.doc}", "view": 2, "dimensions": [{"kind": "thread", "center": [0, 62, 0], "thread": "M42", "angle": 135}]}, "as": "dt2", "allow_error": true, "note": "проба: неверное обозначение (крупный шаг) - заметит ли сервер"},
+ {"tool": "inspect_model", "args": {"doc": "${ds.document.doc}", "sections": ["tree", "review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${ds.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/korpus-thread-probe.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${ds.document.doc}", "save": true}}
+]

@@ -1,0 +1,4 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Опора_вала_MCP_2.cdw", "read_only": false}, "as": "d"},
+ {"tool": "kompas_status", "args": {}}
+]

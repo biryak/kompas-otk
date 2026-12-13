@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [-1, 0, 0], "extreme": "min_x", "expect_count": 1}, "as": "f0", "note": "шаг 31: торец x=0"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "offset", "base": "${f0.candidates[0].topo}", "offset": 85, "reverse": true, "name": "Плоскость_85"}, "as": "p85", "note": "шаг 31 (обход): плоскость на 85 от торца, внутрь"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "axis", "by": "two_planes", "refs": ["${t.tree[14].obj}", "${p85.created[0]}"], "name": "Ось_отв_глухого"}, "as": "a2", "note": "шаг 30-31 (обход): ось глухого отверстия"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вкладыш.m3d}", "plane": "${t.tree[14].obj}", "name": "Эскиз_отв_глухого", "entities": [{"type": "polyline", "id": "h", "closed": true, "points": [[85, 90], [88, 90], [88, 79.5], [85, 77.697418]]}]}, "as": "s6", "note": "шаг 29 (обход): полупрофиль глухого отверстия D6, глубина 8 от наружной поверхности R87.5, дно - конус 118"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Вкладыш.m3d}", "sketch": "${s6.created[0]}", "axis": "${a2.created[0]}", "angle": 360, "op": "cut", "name": "Отв_глухое_D6x8"}, "as": "h2", "allow_error": true, "note": "шаг 31 (обход): глухое отверстие вращением профиля"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${h2.created[0]}"}, "allow_error": true, "note": "грани отверстия 2"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "bbox", "errors", "holes", "sketches", "variables", "properties"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

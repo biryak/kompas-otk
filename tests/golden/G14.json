@@ -1,0 +1,2 @@
+{"id": "G14", "stage": "MVP", "task": "Деталь на 300 операций: inspect_model ≤ 5 с.",
+ "criteria": {"features_min": 300, "inspect_s_max": 5.0}}

@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Корпус.m3d}", "items": [{"obj": "${t.tree[8].obj}", "name": "v71", "expr": "0"}, {"obj": "${t.tree[8].obj}", "name": "v68", "expr": "H_bore"}]}, "as": "vs", "allow_error": true, "note": "после разворота глубина лежит в v68, а не в v71: привязка v71 сделала вырез двусторонним; исправить"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[8].obj}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["mass", "errors", "variables"]}, "note": "ждём объём 298496.93"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Корпус.m3d}", "items": [{"obj": "${t.tree[9].obj}", "name": "v91", "expr": "HT-H_bore"}]}, "as": "vh", "allow_error": true, "note": "глубина резьбового отверстия = высота торца (переменная эскиза HT) минус глубина полости"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[9].obj}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 19.9175, "extreme": "max_y", "expect_count": 1}, "as": "e", "allow_error": true, "note": "кромка резьбового отверстия на торце"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Корпус.m3d}", "kind": "chamfer", "edges": ["${e.candidates[0].topo}"], "size": 2, "angle": 45, "name": "Зенковка_2x90_M42x2"}, "as": "ch", "allow_error": true, "note": "шаг 16: зенковка по глубине 2 и углу 90° - отдельной фаской 2х45°"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "holes", "mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 23}, "as": "cy", "allow_error": true, "note": "грани Ø46"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}}
+]

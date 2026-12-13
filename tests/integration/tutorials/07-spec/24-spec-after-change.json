@@ -1,0 +1,18 @@
+[
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true, "note": "И9: сохранить сборку (перестроения сборки у сервера нет)"},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "levels": "all"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "sections": ["review"]}, "allow_error": true, "note": "И10: открытая спецификация после сохранения сборки"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "save": true}, "note": " [Т.6: since 7912762 the specification is attached to the assembly in its file, and KOMPAS marks it changed when the assembly is saved (24[0]); the pass closed an unchanged one]"},
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.spw", "read_only": false}, "as": "s0", "note": "И11: закрыть и открыть спецификацию — обновится ли"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${s0.document.doc}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${s0.document.doc}"}},
+ {"tool": "spec_create", "args": {"assembly": "${doc:Держатель_ОМТ-02.000.a3d}", "path": "${work}/Держатель_ОМТ-02.000.spw", "overwrite": true}, "as": "s", "note": "И12: спецификация заново поверх"},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}"}, "allow_error": true, "note": "что стало со строкой «Документация»"},
+ {"tool": "spec_edit", "args": {"doc": "${s.document.doc}", "add": [{"section": "Документация", "name": "Сборочный чертеж", "designation": "ОМТ-02.000 СБ", "format": "A4"}]}, "note": "И13: строку «Документация» внести заново"},
+ {"tool": "doc_save", "args": {"doc": "${s.document.doc}"}},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${s.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/spw-4-after-change.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

@@ -1,0 +1,22 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Контактный_элемент.a3d}", "discard_changes": true}, "note": "обход не дал результата: сборку закрыть без сохранения"},
+ {"tool": "doc_open", "args": {"path": "${work}/Контакт.m3d", "read_only": false}, "as": "p"},
+ {"tool": "embodiment", "args": {"doc": "${p.document.doc}", "action": "activate", "index": 0}, "note": "вернуть базовое текущим в файле детали"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}"}},
+ {"tool": "doc_close", "args": {"doc": "${p.document.doc}"}},
+ {"tool": "doc_open", "args": {"path": "${work}/Контактный_элемент.a3d", "read_only": false}, "as": "a"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "create", "number": "01"}, "note": "шаг С2: -01"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "activate", "index": 0}, "note": "шаг С8: -02 создаётся от базового"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "create", "number": "02"}, "note": "шаг С8: -02"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "mass", "bbox", "properties", "embodiment"]}, "as": "c"},
+ {"tool": "feature_edit", "args": {"doc": "${a.document.doc}", "obj": "${c.components[1].obj}", "exclude": true}, "allow_error": true, "note": "проба: исключить Контакт только в -02"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "mass", "embodiment"]}},
+ {"tool": "asm_bom", "args": {"doc": "${a.document.doc}", "embodiments": "all"}},
+ {"tool": "feature_edit", "args": {"doc": "${a.document.doc}", "obj": "${c.components[1].obj}", "exclude": false}, "allow_error": true, "note": "вернуть Контакт в -02"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "mass", "embodiment", "review"]}, "note": "ревизия сборки при текущем -02"},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "activate", "index": 0}},
+ {"tool": "asm_bom", "args": {"doc": "${a.document.doc}", "embodiments": "all"}},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "list"}},
+ {"tool": "doc_save", "args": {"doc": "${a.document.doc}"}, "note": "шаг С10: сохранить сборку"},
+ {"tool": "doc_list", "args": {}}
+]

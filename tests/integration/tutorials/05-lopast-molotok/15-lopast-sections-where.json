@@ -1,0 +1,3 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "curve_type": "line"}}
+]

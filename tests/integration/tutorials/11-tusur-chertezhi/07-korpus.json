@@ -1,0 +1,9 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Втулка.m3d}"}},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Корпус.m3d"}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "ZX", "name": "Эскиз_плита_300_R40", "parametric": false, "entities": [{"type": "line", "x1": -110, "y1": -150, "x2": 110, "y2": -150}, {"type": "arc", "xc": 110, "yc": -110, "r": 40, "a1": -90, "a2": 0}, {"type": "line", "x1": 150, "y1": -110, "x2": 150, "y2": 110}, {"type": "arc", "xc": 110, "yc": 110, "r": 40, "a1": 0, "a2": 90}, {"type": "line", "x1": 110, "y1": 150, "x2": -110, "y2": 150}, {"type": "arc", "xc": -110, "yc": 110, "r": 40, "a1": 90, "a2": 180}, {"type": "line", "x1": -150, "y1": 110, "x2": -150, "y2": -110}, {"type": "arc", "xc": -110, "yc": -110, "r": 40, "a1": 180, "a2": 270}]}, "as": "s1", "note": "скруглённый квадрат 300, R40 - с рисунка урока"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s1.created[0]}", "depth": 50, "name": "Плита_50"}, "as": "x1"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "ZX", "name": "Эскиз_цилиндр_C150", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 75}], "dimensions": [{"type": "diameter", "of": "e0", "var": "kr_C"}]}, "as": "s2", "note": "C=150"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s2.created[0]}", "depth": 250, "name": "Цилиндр_C150"}, "as": "x2", "note": "в уроке 200 от плоскости эскиза; принято 250 общей высоты - как на чертеже-итоге"}
+]

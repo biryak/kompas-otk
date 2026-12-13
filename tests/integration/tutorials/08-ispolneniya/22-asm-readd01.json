@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.a3d}", "sections": ["components", "embodiment"]}, "as": "c"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Контактный_элемент.a3d}", "action": "delete", "target": "${c.components[1].obj}"}, "allow_error": true, "note": "шаг С4 обход: убрать Контакт из исполнения -01 сборки"},
+ {"tool": "asm_add_component", "args": {"doc": "${doc:Контактный_элемент.a3d}", "path": "${work}/Контакт.m3d"}, "allow_error": true, "note": "вставить заново: в файле текущее -01"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.a3d}", "sections": ["components", "mass", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контактный_элемент.a3d}", "action": "activate", "index": 0}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.a3d}", "sections": ["components", "mass", "embodiment"]}, "note": "базовое исполнение сборки: Контакт на месте?"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контактный_элемент.a3d}", "action": "activate", "index": 1}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Контактный_элемент.a3d}", "embodiments": "all"}}
+]

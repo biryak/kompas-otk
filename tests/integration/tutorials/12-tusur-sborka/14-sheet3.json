@@ -1,0 +1,12 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}"}, "note": "лист 2 сохранён с размерами внутри вида (мой знак offset); удалить размер нечем - лист 3 под именем из урока"},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Сборочный чертеж _ РТФ1.000000.000 СБ.cdw"}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "model_path": "${work}/Сборка.a3d", "views": ["front", "top"], "scale": 0.25, "x": 105, "y": 172, "gap": 22}},
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "base_view": 2, "line": [160, 0, -160, 0], "letter": "А", "x": 225, "y": 172}, "allow_error": true},
+ {"tool": "drw_add_positions", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "view": 3, "side": "right", "items": [{"position": "1", "point": [100, 25, 0]}, {"position": "2", "point": [32, 258, 0]}, {"position": "3", "point": [66, 276, 0]}, {"position": "4", "point": [-12, 320, 0]}, {"position": "5", "point": [32, 368, 0]}]}, "allow_error": true},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "view": 1, "dimensions": [{"kind": "linear", "p1": [-126.18, -50, 110], "p2": [93.82, -50, 110], "offset": -10}, {"kind": "linear", "p1": [-150, 0, 0], "p2": [150, 0, 0], "offset": -30}, {"kind": "linear", "p1": [-23, 383, 0], "p2": [-126.18, -50, 110], "offset": -16}]}, "allow_error": true, "note": "установочный 220, габариты 300 и 433"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "sections": ["review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-6-final.png"}}
+]

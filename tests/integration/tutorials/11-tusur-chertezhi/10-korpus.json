@@ -1,0 +1,12 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 75}, "as": "e1", "note": " [Т.6: the pass counted the cylinder sketch's circle as an edge (3); since П.24 select gives the body's edges only (2)]"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "expect_count": 1, "at": [75.0, 50.0, 0.0], "curve_type": "circle", "length_mm": 471.238898, "radius_mm": 75.0}, "as": "e1_1", "note": "Т.6: e1.candidates[1] of the pass, by its geometry"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Корпус.m3d}", "kind": "fillet", "edges": ["${e1_1.candidates[0].topo}"], "size": 40, "name": "Скругление_R40"}, "note": "ребро y=50 (второй кандидат)"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 1, 0], "extreme": "max_y", "expect_count": 1}, "as": "f1"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Корпус.m3d}", "face": "${f1.candidates[0].topo}", "at": [58, 0], "thread": "M10", "depth": 20, "thread_length": 16.5, "end": "cone", "name": "Отв_M10_20"}, "as": "h1", "allow_error": true, "note": "L1=58; М10х1,5, резьба 16,5, глубина 20, коническое дно"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Корпус.m3d}", "kind": "circular", "features": ["${h1.created[0]}"], "axis": "Y", "count": 6, "name": "Массив_M10_6"}, "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Корпус.m3d}", "plane": "ZX", "name": "Эскиз_ножка_D50", "entities": [{"type": "circle", "xc": 110, "yc": -110, "r": 25}], "dimensions": [{"type": "diameter", "of": "e0", "var": "kr_leg_D"}]}, "as": "s5"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Корпус.m3d}", "sketch": "${s5.created[0]}", "depth": 50, "direction": "reverse", "name": "Ножка_50"}, "as": "x5"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 25, "created_by": "${x5.created[0]}", "expect_count": 1}, "as": "f2", "allow_error": true},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Корпус.m3d}", "kind": "draft", "faces": ["${f2.candidates[0].topo}"], "base": "ZX", "angle": 10, "name": "Уклон_ножки_10"}, "as": "d5", "allow_error": true, "note": "в уроке - уклон 10° прямо в выдавливании"}
+]

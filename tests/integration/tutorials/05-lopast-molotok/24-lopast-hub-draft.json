@@ -1,0 +1,8 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 100, "expect_count": 1}, "as": "f"},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "draft", "faces": ["${f.candidates[0].topo}"], "base": "XY", "angle": 10, "name": "Уклон_оси_10"}, "as": "d", "allow_error": true, "note": "Л17: уклон 10° боковой грани от плоскости XY (у выдавливания уклона нет) [Т.6: in the pass KOMPAS rejected this draft (error 53); since 134ae5f the server asks for the other Direction, KOMPAS answers Valid and leaves one blade of the body - refused by the server since 03.12.2026 (VERIFY_FAILED: the body lost material beyond the reach of the drafted faces), the model is restored and the lesson goes on with the cone of 25, as the pass did]"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree", "mass", "bbox", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "cone"}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 0, 1]}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 0, -1]}, "allow_error": true}
+]

@@ -1,0 +1,19 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[5].obj}", "expect_count": 19}, "as": "g", "note": "шаг 15: рёбра проточки (19), нужные - по месту в списке, сверено по координатам концов"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[6].obj}", "expect_count": 8}, "as": "c", "note": "шаг 15: рёбра фасок (8)"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [53.0, 78.494575, 24.749244], "curve_type": "arc", "length_mm": 7.182366, "radius_mm": 82.303848}, "as": "c_2", "note": "Т.6: c.candidates[2] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [53.0, 66.94726, 21.10839], "curve_type": "arc", "length_mm": 6.12577, "radius_mm": 70.196152}, "as": "c_5", "note": "Т.6: c.candidates[5] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [60.0, 68.66762, 21.650818], "curve_type": "arc", "length_mm": 6.283185, "radius_mm": 72.0}, "as": "g_1", "note": "Т.6: g.candidates[1] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [74.146783, 68.66762, 21.650818], "curve_type": "arc", "length_mm": 6.283185, "radius_mm": 72.0}, "as": "g_10", "note": "Т.6: g.candidates[10] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [85.0, 83.450233, 26.311757], "curve_type": "arc", "length_mm": 7.635815, "radius_mm": 87.5}, "as": "g_16", "note": "Т.6: g.candidates[16] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [77.790781, 61.991602, 19.545877], "curve_type": "line", "length_mm": 27.790781}, "as": "g_7", "note": "Т.6: g.candidates[7] of the pass, by its geometry"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "expect_count": 1, "at": [77.790781, 61.991602, 19.545877], "curve_type": "arc", "length_mm": 5.67232, "radius_mm": 65.0}, "as": "g_8", "note": "Т.6: g.candidates[8] of the pass, by its geometry"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "fillet", "size": 3, "edges": ["${g_7.candidates[0].topo}", "${g_1.candidates[0].topo}", "${g_10.candidates[0].topo}", "${g_16.candidates[0].topo}", "${g_8.candidates[0].topo}", "${c_2.candidates[0].topo}", "${c_5.candidates[0].topo}"]}, "as": "f3", "allow_error": true, "note": "шаг 15: скругление R3 - 7 рёбер (дно/внутр. цилиндр, 2 угла выступа, носик выступа, наруж. стенка/внутр. цилиндр, 2 кромки фасок)"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${f3.created[0]}"}, "allow_error": true, "note": "грани R3"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${f3.created[0]}"}, "allow_error": true, "note": "рёбра R3"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[5].obj}"}, "allow_error": true, "note": "рёбра проточки после R3"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "edge", "created_by": "${t.tree[6].obj}"}, "allow_error": true, "note": "рёбра фасок после R3"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Read-only bridge to the ПОЛИНОМ:MDM materials handbook. Prints JSON to stdout.
+       Never asks for or accepts passwords: remembered session or Windows authentication only. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>polynom-bridge</AssemblyName>
+    <RootNamespace>PolynomBridge</RootNamespace>
+    <PolynomBin Condition="'$(PolynomBin)' == ''">C:\Program Files\ASCON\KOMPAS-3D v25\Libs\PolynomLib\Bin\Client\net8.0</PolynomBin>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile against the installed assemblies; load them from the install at run time (Private=false). -->
+    <Reference Include="Ascon.Polynom.Api"><HintPath>$(PolynomBin)\Ascon.Polynom.Api.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Ascon.Polynom.Tools"><HintPath>$(PolynomBin)\Ascon.Polynom.Tools.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Ascon.Polynom.Common"><HintPath>$(PolynomBin)\Ascon.Polynom.Common.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

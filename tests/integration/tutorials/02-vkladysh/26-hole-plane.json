@@ -1,0 +1,9 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -0.382683, 0.92388], "extreme": "max_x", "expect_count": 1}, "as": "sf", "allow_error": true, "note": "шаг 27: опорный объект 1 - боковая плоская грань через ось"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "angle", "base": "${sf.candidates[0].topo}", "line": "X", "angle": 22.5, "reverse": true, "name": "Плоскость_отверстий"}, "as": "pm", "note": "шаг 27 (обход): вместо углового смещения отверстия - плоскость через ось X под углом 22.5 к боковой грани; в ней пойдут оси отверстий"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${pm.created[0]}", "XY"]}, "note": "куда легла: должна совпасть с XY"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${pm.created[0]}", "sections": []}, "as": "pmv", "note": "имя переменной угла плоскости"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Вкладыш.m3d}", "items": [{"obj": "${pm.created[0]}", "name": "${pmv.variables[1].name}", "expr": "(v23+v24)/2"}]}, "allow_error": true, "note": "шаг 27: связать угол плоскости с углом операции вращения выражением через её переменные (в уроке v42/2; у меня угол вращения = v23+v24)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${pm.created[0]}", "sections": []}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "variables", "errors"]}}
+]

@@ -1,0 +1,8 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "drw_add_positions", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "view": 1, "side": "left", "items": [{"position": "5", "point": [-12, -1.5, 24]}]}, "allow_error": true, "note": "И21: выноска 5 к Гайке (старую 3 убрать нечем)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sb-3-final.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}},
+ {"tool": "kompas_status", "args": {}}
+]

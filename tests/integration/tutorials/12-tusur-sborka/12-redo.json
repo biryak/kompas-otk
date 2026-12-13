@@ -1,0 +1,9 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "discard_changes": true}, "note": "перезапуск листа: разрез встал на вид спереди, удалить вид нечем"},
+ {"tool": "doc_open", "args": {"path": "${work}/Сборочный чертеж_РТФ1.000000.000 СБ.cdw", "read_only": false}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "model_path": "${work}/Сборка.a3d", "views": ["front", "top"], "scale": 0.25, "x": 95, "y": 168, "gap": 22}},
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "base_view": 2, "line": [160, 0, -160, 0], "letter": "А", "x": 215, "y": 168}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-4-redo.png"}}
+]

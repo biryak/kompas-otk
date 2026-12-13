@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[2].obj}", "surface_type": "plane", "normal": "${im.components[2].placement.z_axis}", "extreme": "max_x", "expect_count": 1}, "as": "nw", "note": "плоская грань барашка Гайки, параллельная её плоскости XY (нормаль в осях Гайки) [Т.6: since 0eec132 created_by=<component> reads the normal in ASSEMBLY coordinates; the nut's own +Z there is its placement's z_axis, read just before]"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "angle", "obj1": "${nw.candidates[0].topo}", "obj2": "ZX", "value": 0}, "as": "m6", "allow_error": true, "note": "шаг 20: под углом 0 - Гайка к плоскости ZX"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${m6.created[0]}"}, "as": "ia", "note": "переменные сопряжения Под углом"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "${ia.variables[1].name}", "obj": "${m6.created[0]}", "expr": "Alpha"}]}, "as": "vb", "allow_error": true, "note": "шаг 22: угол = Alpha"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${m6.created[0]}"}, "note": "проверка привязки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables"]}, "note": "состояние Alpha=0, Delta=10"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 90}, {"name": "Delta", "value": 25}]}, "as": "vc", "allow_error": true, "note": "шаг 23: Alpha=90, Delta=25"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables", "errors"]}, "note": "сдвинулись ли Опора и Гайка"},
+ {"tool": "asm_check_collisions", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

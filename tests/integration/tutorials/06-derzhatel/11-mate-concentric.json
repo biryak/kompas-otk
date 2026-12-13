@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "edge", "created_by": "${im.components[0].obj}"}, "allow_error": true, "note": "рёбра Стержня: ищу границу прямого участка и сгиба (вершина траектории)"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[0].obj}", "surface_type": "cylinder", "radius_mm": 3, "extreme": "min_z", "expect_count": 1}, "as": "sc", "note": "вертикальный цилиндр Стержня"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[1].obj}", "surface_type": "cylinder", "radius_mm": 3.25, "expect_count": 1}, "as": "oc", "note": "отверстие Опоры Ø6,5"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "concentric", "obj1": "${oc.candidates[0].topo}", "obj2": "${sc.candidates[0].topo}"}, "as": "m1", "note": "шаг 10: соосность Опора - Стержень"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im2"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${m1.created[0]}"}, "allow_error": true, "note": "что видно у сопряжения"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

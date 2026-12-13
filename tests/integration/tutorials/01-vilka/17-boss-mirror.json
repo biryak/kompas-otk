@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "f", "note": "шаг 24: наружная грань проушины"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f.candidates[0].topo}", "entities": [{"type": "circle", "id": "c", "xc": 0, "yc": -54, "r": 20}]}, "as": "s4", "note": "шаг 25: окружность по дуге проушины (центр и радиус - числами)"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s4.created[0]}", "depth": 6}, "as": "e4", "note": "шаг 26: бобышка на 6 наружу"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Вилка.m3d}", "kind": "mirror", "features": ["${t.tree[-1].obj}", "${e4.created[0]}"], "plane": "ZY"}, "as": "m", "note": "шаг 27: зеркальный массив проушины и бобышки относительно ZY"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line"}, "note": "какие прямые рёбра есть"}
+]

@@ -1,0 +1,12 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Корпус.m3d}", "items": [{"name": "H_bore", "value": 42}]}, "as": "vs", "allow_error": true, "note": "сценарий изменения: глубина полости 38 -> 42 через переменную детали"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "holes", "mass", "bbox", "errors", "variables", "review"]}, "as": "im"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${im.tree[10].obj}", "sections": []}, "allow_error": true, "note": "резьба после правки"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0]}, "allow_error": true, "note": "дно полости: ждём y=42"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}, "note": "сохранить модель"},
+ {"tool": "drw_rebuild", "args": {"doc": "${doc:Корпус - чертёж.cdw}"}, "as": "rb", "allow_error": true, "note": "перестроить чертёж"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус - чертёж.cdw}", "sections": ["tree", "review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус - чертёж.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/korpus-drw-after-change.png"}, "allow_error": true}
+]

@@ -1,0 +1,9 @@
+[
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "шаг 1: новая деталь"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "marking": "АБВ.01", "name": "Вилка"}, "note": "шаг 3: обозначение и наименование из урока"},
+ {"tool": "select", "args": {"kind": "material", "query": "СЧ18"}, "allow_error": true, "note": "шаг 5: есть ли СЧ18 среди уже взятых из справочника"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "material_id": "gd-afaa2612"}, "note": "шаг 5: материал СЧ18 ГОСТ 1412-85 из справочника (как в образце)"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Вилка.m3d"}, "as": "sv", "note": "шаг 6: сохранить"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "ZX", "entities": [{"type": "rect", "id": "r", "x": -17, "y": -35, "w": 34, "h": 70}], "dimensions": [{"type": "length", "of": "r.0", "var": "W"}, {"type": "length", "of": "r.1", "var": "H"}]}, "as": "s1", "note": "шаги 8-9: прямоугольник 34x70 на ZX с размерами"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${s1.created[0]}", "sections": []}, "note": "шаг 10: определённость эскиза"}
+]

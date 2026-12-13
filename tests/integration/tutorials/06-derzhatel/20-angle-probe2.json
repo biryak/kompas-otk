@@ -1,0 +1,7 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "action": "delete_mate", "target": "${im.mates[5].obj}"}, "note": "удаляю Под углом, чтобы создать его сразу с ненулевым значением"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[2].obj}", "surface_type": "plane", "normal": "${im.components[2].placement.z_axis}", "extreme": "max_x", "expect_count": 1}, "as": "nw", "note": " [Т.6: since 0eec132 created_by=<component> reads the normal in ASSEMBLY coordinates; the nut's own +Z there is its placement's z_axis, read just before]"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "angle", "obj1": "${nw.candidates[0].topo}", "obj2": "ZX", "value": 30}, "as": "m6", "allow_error": true, "note": "проба: под углом 30 сразу"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im2"}
+]

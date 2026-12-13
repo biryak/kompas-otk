@@ -1,0 +1,14 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_open", "args": {"path": "${work}/Стержень_ОМТ-02.001.m3d", "read_only": false}, "as": "r", "note": "И1: открыть Стержень (чертежи закрыты)"},
+ {"tool": "inspect_model", "args": {"doc": "${r.document.doc}", "sections": ["tree", "properties", "mass"]}},
+ {"tool": "part_set_properties", "args": {"doc": "${r.document.doc}", "marking": "ОМТ-02.003", "name": "Стержень с резьбой"}, "note": "И2: обозначение и наименование по уроку"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true, "note": "до сохранения детали"},
+ {"tool": "doc_save", "args": {"doc": "${r.document.doc}"}, "note": "И3: сохранить деталь"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true, "note": "И4: после сохранения детали"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "sections": ["review"]}, "allow_error": true, "note": "И5: открытая спецификация"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}}
+]

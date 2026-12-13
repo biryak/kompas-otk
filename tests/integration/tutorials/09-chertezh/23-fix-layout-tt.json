@@ -1,0 +1,8 @@
+[
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "view": 3, "x": 100, "y": 209}, "allow_error": true, "note": "разрез ниже на 3 мм: размер 56 уходит от графы 26"},
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "view": 1, "x": 100, "y": 162}, "allow_error": true, "note": "вид спереди ниже на 2 мм"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "lines": ["1 *Размеры для справок.", "2 Общие допуски по ГОСТ 30893.1 - т.", "3 Маркировать Ч и клеймить К по АБВ.ХХ.ХХХ ТУ."]}, "allow_error": true, "note": "ТТ повторно: в первый раз текст встал слева за рамкой листа"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/mine-2-fix.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}"}, "allow_error": true}
+]

@@ -1,0 +1,16 @@
+[
+ {"tool": "kompas_status", "args": {}, "note": "состояние"},
+ {"tool": "doc_list", "args": {}, "note": "что открыто до начала"},
+ {"tool": "select", "args": {"kind": "thread", "query": "ГОСТ 14034-74 A4"}, "allow_error": true, "note": "справочные данные: центровое отверстие"},
+ {"tool": "select", "args": {"kind": "fit", "query": "шпоночный паз 20"}, "allow_error": true, "note": "справочные данные: шпоночный паз"},
+ {"tool": "select", "args": {"kind": "material", "query": "канавка ГОСТ 8820"}, "allow_error": true, "note": "справочные данные: канавка"},
+ {"tool": "select", "args": {"kind": "fit", "query": "6P9"}, "allow_error": true, "note": "справочные данные: поле допуска ширины паза на валу"},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "шаг 1: новая деталь"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "name": "Вал червячный"}, "note": "шаг 1: наименование из урока (обозначения в уроке нет)"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Вал червячный.m3d"}, "as": "sv", "note": "шаг 1: сохранить"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "XY", "name": "Эскиз_контур_вала", "entities": [{"type": "polyline", "id": "c", "closed": true, "points": [[0, 0], [0, 10], [36, 10], [36, 12.5], [56, 12.5], [56, 15], [64, 15], [64, 20], [120, 20], [120, 15], [128, 15], [128, 12.5], [148, 12.5], [148, 0]]}], "constraints": [{"type": "fix", "a": "c.0:start"}], "dimensions": [{"type": "vertical", "a": "c.0:start", "b": "c.1:start", "var": "R1"}, {"type": "vertical", "a": "c.0:start", "b": "c.3:start", "var": "R2"}, {"type": "vertical", "a": "c.0:start", "b": "c.5:start", "var": "R3"}, {"type": "vertical", "a": "c.0:start", "b": "c.7:start", "var": "R4"}, {"type": "vertical", "a": "c.13:start", "b": "c.9:end", "var": "R5"}, {"type": "vertical", "a": "c.13:start", "b": "c.11:end", "var": "R6"}, {"type": "length", "of": "c.1", "var": "L1"}, {"type": "length", "of": "c.3", "var": "L2"}, {"type": "length", "of": "c.5", "var": "L3"}, {"type": "length", "of": "c.7", "var": "L4"}, {"type": "length", "of": "c.9", "var": "L5"}, {"type": "length", "of": "c.11", "var": "L6"}]}, "as": "s1", "note": "шаги 3-9: замкнутая ломаная на XY, 6 вертикальных и 6 горизонтальных размеров; ступени ПРИНЯТЫ (в уроке на рисунке), длина 148 из урока"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${s1.created[0]}", "sections": []}, "note": "состояние эскиза"},
+ {"tool": "part_revolve", "args": {"doc": "${sv.document.doc}", "sketch": "${s1.created[0]}", "axis": "X", "angle": 360, "name": "Вал_ступенчатый"}, "as": "r1", "note": "шаг 10: вращение"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "sections": ["tree", "bbox", "mass", "variables", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${sv.document.doc}"}}
+]

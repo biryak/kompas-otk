@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[4].obj}", "params": {"through": true}}, "allow_error": true, "note": "вырез отверстия — через всё (после изменения 3 он стал глухим)"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[7].obj}", "params": {"through": true}}, "allow_error": true, "note": "вырез шестигранного окна — через всё"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[4].obj}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bodies", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Пластина.m3d}"}}
+]

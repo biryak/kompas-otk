@@ -1,0 +1,5 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "into": "${t.tree[-1].obj}", "entities": [{"type": "line", "id": "d1", "x1": 0, "y1": 0, "x2": 17, "y2": 35, "axis": true}, {"type": "line", "id": "d2", "x1": 0, "y1": 0, "x2": -17, "y2": -35, "axis": true}], "constraints": [{"type": "coincident", "a": "d1:start", "b": "d2:start"}, {"type": "collinear", "a": "d1", "b": "d2"}, {"type": "equal_length", "a": "d1", "b": "d2"}, {"type": "coincident", "a": "d1:end", "b": "r.1:end"}, {"type": "coincident", "a": "d2:end", "b": "r.0:start"}, {"type": "fix", "a": "d1:start"}]}, "allow_error": true, "note": "шаг 11: центр прямоугольника в начало координат - дописать в эскиз полудиагонали и связать с углами"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${t.tree[-1].obj}", "sections": []}}
+]

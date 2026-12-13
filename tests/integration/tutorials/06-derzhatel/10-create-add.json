@@ -1,0 +1,18 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {"workflow": "assembly"}, "allow_error": true, "note": "есть ли сценарий сборки"},
+ {"tool": "doc_create", "args": {"kind": "assembly"}, "as": "a", "note": "шаг 1: документ-сборка"},
+ {"tool": "part_set_properties", "args": {"doc": "${a.document.doc}", "marking": "ОМТ-02.000", "name": "Держатель"}, "allow_error": true, "note": "шаг 2: обозначение и наименование сборки (из урока)"},
+ {"tool": "doc_save", "args": {"doc": "${a.document.doc}", "path": "${work}/Держатель_ОМТ-02.000.a3d"}, "as": "s", "note": "шаг 3"},
+ {"tool": "asm_add_component", "args": {"doc": "${s.document.doc}", "path": "${work}/Стержень_ОМТ-02.001.m3d", "fixed": true}, "as": "c1", "note": "шаг 5-6: Стержень в начало координат, зафиксирован"},
+ {"tool": "asm_add_component", "args": {"doc": "${s.document.doc}", "path": "${work}/Опора_ОМТ-02.002.m3d"}, "as": "c2", "note": "шаг 8: Опора"},
+ {"tool": "asm_add_component", "args": {"doc": "${s.document.doc}", "path": "${work}/Гайка_2.М6-6H_ГОСТ_3032-76.m3d"}, "as": "c3", "note": "шаг 15: Гайка из файла"},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "sections": ["components", "tree"]}, "as": "im"},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "obj": "${im.components[0].obj}"}, "allow_error": true, "note": "что видно внутри компонента Стержень"},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "obj": "${im.components[1].obj}"}, "allow_error": true, "note": "Опора: плоскости, смещённая плоскость"},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "obj": "${im.components[2].obj}"}, "allow_error": true, "note": "Гайка"},
+ {"tool": "select", "args": {"doc": "${s.document.doc}", "kind": "face", "created_by": "${im.components[0].obj}"}, "allow_error": true, "note": "грани Стержня"},
+ {"tool": "select", "args": {"doc": "${s.document.doc}", "kind": "face", "created_by": "${im.components[1].obj}"}, "allow_error": true, "note": "грани Опоры"},
+ {"tool": "select", "args": {"doc": "${s.document.doc}", "kind": "face", "created_by": "${im.components[2].obj}"}, "allow_error": true, "note": "грани Гайки"},
+ {"tool": "doc_save", "args": {"doc": "${s.document.doc}"}}
+]

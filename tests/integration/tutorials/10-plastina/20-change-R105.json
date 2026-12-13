@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "as": "t", "note": "до изменения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура до"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"R_centres": 110}}, "allow_error": true, "note": "изменение 1: радиус центров лепестков 105 -> 110"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура после"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true}
+]

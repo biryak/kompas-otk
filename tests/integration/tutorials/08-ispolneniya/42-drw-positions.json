@@ -1,0 +1,10 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "drw_add_positions", "args": {"doc": "${doc:Контактный_элемент.cdw}", "view": 2, "side": "left", "items": [{"position": "1", "point": [-6, 10, 0.5]}, {"position": "2", "point": [3, 9, 25]}]}, "allow_error": true, "note": "шаг Ч19: позиции (номера из моей спецификации: 1 и 2)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контактный_элемент.cdw}", "sections": ["review"]}, "allow_error": true, "note": "ревизия чертежа"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Контактный_элемент.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Контактный_элемент.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/drw-2-final.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Контактный_элемент.cdw}"}},
+ {"tool": "doc_list", "args": {}}
+]

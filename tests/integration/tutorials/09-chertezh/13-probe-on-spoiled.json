@@ -1,0 +1,6 @@
+[
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "base_view": 2, "kind": "cut_view", "line": [57, 0, -57, 0], "letter": "В", "x": 100, "y": 245}, "as": "s", "allow_error": true, "note": "проба на испорченном листе: линия разреза в обратном порядке точек - сменится ли направление взгляда"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "view": 2, "dimensions": [{"kind": "linear", "p1": [-39, 8, 14], "p2": [39, 8, 14], "orientation": "horizontal", "offset": -22}, {"kind": "diameter", "center": [-39, 6.5, -14], "radius": 6, "angle": 135, "prefix": "4 отв. "}]}, "allow_error": true, "note": "проба: где на виде сверху z=+14, привяжется ли размер между центрами отверстий"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/mine-1-probe.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}"}, "allow_error": true}
+]

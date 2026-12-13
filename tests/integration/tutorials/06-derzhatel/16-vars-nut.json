@@ -1,0 +1,12 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "obj": "${im.mates[2].obj}"}, "as": "iv", "note": "переменные сопряжения На расстоянии"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "Alpha", "value": 0, "note": "Угол поворота Гайки"}, {"name": "Delta", "value": 10, "note": "Смещение Опоры"}]}, "as": "vs", "note": "шаг 21: переменные основного раздела"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "items": [{"name": "${iv.variables[1].name}", "obj": "${im.mates[2].obj}", "expr": "Delta-73"}]}, "as": "vb", "allow_error": true, "note": "шаг 22: расстояние сопряжения = Delta-73 (у меня база - нижний торец, знак минус выбирает сторону)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "variables"]}, "as": "im2"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[2].obj}", "surface_type": "cylinder", "radius_mm": 2.4587, "expect_count": 1}, "as": "nc", "note": "резьбовое отверстие Гайки"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[0].obj}", "surface_type": "cylinder", "radius_mm": 3, "extreme": "min_z", "expect_count": 1}, "as": "sc"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "concentric", "obj1": "${nc.candidates[0].topo}", "obj2": "${sc.candidates[0].topo}"}, "as": "m4", "note": "шаг 17: соосность Гайка - Стержень"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

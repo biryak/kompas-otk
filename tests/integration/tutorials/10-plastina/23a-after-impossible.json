@@ -1,0 +1,9 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {"changes": true}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bodies", "errors", "sketches", "review"]}, "as": "t", "note": "новый рабочий процесс: осталась ли поломка после «the model was restored»"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"D_head": 100}}, "allow_error": true, "note": "вернуть 100 вручную"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bodies", "errors", "sketches"]}, "note": "после возврата"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура после возврата"}
+]

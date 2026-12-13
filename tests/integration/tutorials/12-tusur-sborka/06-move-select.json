@@ -1,0 +1,15 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборка.a3d}", "sections": ["components"]}, "as": "c"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Сборка.a3d}", "action": "move", "target": "${c.components[1].obj}", "origin": [0, 233, 0]}, "note": "Пружина: приблизительно на место (в уроке - перетаскивание)"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Сборка.a3d}", "action": "move", "target": "${c.components[2].obj}", "origin": [0, 233, 0]}, "note": "Втулка"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Сборка.a3d}", "action": "move", "target": "${c.components[3].obj}", "origin": [0, 233, 0], "x_axis": [1, 0, 0], "z_axis": [0, 0, -1]}, "note": "Ось: перевернуть ромбом вниз"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Сборка.a3d}", "action": "move", "target": "${c.components[4].obj}", "origin": [0, 353, 0]}, "note": "Гайка"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборка.a3d}", "sections": ["components"]}, "as": "c2"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "surface_type": "plane", "normal": [0, 1, 0], "created_by": "${c.components[0].obj}"}, "allow_error": true, "note": "Корпус: плоские грани вверх"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "surface_type": "cylinder", "created_by": "${c.components[0].obj}"}, "allow_error": true, "note": "Корпус: цилиндры"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "surface_type": "plane", "created_by": "${c.components[2].obj}"}, "allow_error": true, "note": "Втулка: все плоские"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "surface_type": "cylinder", "created_by": "${c.components[2].obj}"}, "allow_error": true, "note": "Втулка: цилиндры"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "created_by": "${c.components[1].obj}"}, "allow_error": true, "note": "Пружина"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "created_by": "${c.components[3].obj}"}, "allow_error": true, "note": "Ось"},
+ {"tool": "select", "args": {"doc": "${doc:Сборка.a3d}", "kind": "face", "created_by": "${c.components[4].obj}"}, "allow_error": true, "note": "Гайка"}
+]

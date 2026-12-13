@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "embodiment"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[4].obj}", "delete": true}, "note": "-01: удалить Элемент вращения:2 (эскиз недоопределён, дополнить его нечем)"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[3].obj}", "delete": true}, "note": "-01: удалить Эскиз:3"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Контакт.m3d}", "plane": "XY", "name": "Эскиз:3", "entities": [{"id": "ax", "type": "line", "x1": -5, "y1": 0, "x2": 0, "y2": 0}, {"id": "v", "type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 5}, {"id": "arc", "type": "arc", "xc": 0, "yc": 0, "r": 5, "a1": 90, "a2": 180, "ccw": true}], "constraints": [{"type": "coincident", "a": "ax:end", "b": "v:start"}, {"type": "coincident", "a": "v:end", "b": "arc:start"}, {"type": "coincident", "a": "arc:end", "b": "ax:start"}, {"type": "coincident", "a": "arc:center", "b": "v:start"}, {"type": "fix", "a": "v:start"}], "dimensions": [{"type": "radius", "of": "arc", "var": "R_sph", "expr": "H"}]}, "as": "sk", "allow_error": true, "note": "шаг Д5 заново: центр дуги привязан"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Контакт.m3d}", "sketch": "${sk.created[0]}", "axis": "X"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment", "sketches"]}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 4}]}, "note": "проверка: H = 4 в -01"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox"]}},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 5}]}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}}
+]

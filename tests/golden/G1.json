@@ -1,0 +1,6 @@
+{"id": "G1", "stage": "MVP",
+ "task": "Фланец Ø140×18 со ступицей Ø80×30, сквозное отверстие Ø50 H7, 6 крепёжных отверстий Ø11 на PCD 110 (число — переменная n_holes), фаски 1×45° по наружному диаметру. Затем n_holes 6 → 8.",
+ "params": {"D": 140, "T": 18, "d_hub": 80, "h_hub": 30, "d_bore": 50, "bore_tol": "H7", "d_holes": 11, "pcd": 110,
+            "n_holes": 6, "n_holes_after": 8, "chamfer": 1.0},
+ "expect": {"bbox_mm": [140, 140, 48], "bore_tolerance_mm": [0.025, 0.0]},
+ "criteria": {"volume_rel": 5e-4, "bbox_abs_mm": 0.01, "mass_rel": 1e-4}}

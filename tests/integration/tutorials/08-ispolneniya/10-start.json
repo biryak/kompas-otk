@@ -1,0 +1,13 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Контактный_элемент.a3d", "read_only": false}, "as": "a", "note": "моя копия сборки"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "variables", "mass", "bbox", "properties", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${a.document.doc}", "action": "list"}},
+ {"tool": "doc_open", "args": {"path": "${work}/Контакт.m3d", "read_only": false}, "as": "p", "note": "моя копия детали"},
+ {"tool": "embodiment", "args": {"doc": "${p.document.doc}", "action": "list"}},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment", "sketches"]}, "as": "t"},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "obj": "${t.tree[3].obj}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "obj": "${t.tree[4].obj}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "obj": "${t.tree[1].obj}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${p.document.doc}", "obj": "${t.tree[2].obj}"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

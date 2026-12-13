@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Гайка_РТФ1.000000.005.cdw}", "sections": ["review"]}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Гайка_РТФ1.000000.005.cdw}", "cells": {}}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Гайка_РТФ1.000000.005.cdw}"}},
+ {"tool": "export", "args": {"sources": ["${doc:Гайка_РТФ1.000000.005.cdw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Гайка_РТФ1.000000.005.cdw}"}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

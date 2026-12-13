@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "as": "t", "note": "до изменения"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура до"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"D_head": 60}}, "allow_error": true, "note": "ломающее соседей: диаметр головки 100 -> 60 (отверстия на расстоянии 42 и звёздочка Ø50 оказываются вне контура)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура после"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true}
+]

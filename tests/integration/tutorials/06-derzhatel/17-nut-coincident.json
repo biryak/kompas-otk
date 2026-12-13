@@ -1,0 +1,9 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[2].obj}", "surface_type": "plane", "normal": [0, 0, -1], "expect_count": 1}, "as": "nf", "note": "опорный торец Гайки: нормаль в осях ГАЙКИ, а не сборки (первая попытка с [0,0,-1] дала 2 грани барашков) [Т.6: since 0eec132 created_by=<component> reads the normal in ASSEMBLY coordinates, as its description says; the nut stands with its −Y along the assembly's −Z, so the pass's [0, -1, 0] is [0, 0, -1]]"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[1].obj}", "surface_type": "plane", "normal": [0, 0, -1], "extreme": "min_z", "expect_count": 1}, "as": "ob", "note": "нижний торец Опоры"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "coincident", "obj1": "${nf.candidates[0].topo}", "obj2": "${ob.candidates[0].topo}"}, "as": "m5", "allow_error": true, "note": "шаг 19: совпадение торца Гайки с торцом Опоры; ориентацию выбирает КОМПАС"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}},
+ {"tool": "asm_check_collisions", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

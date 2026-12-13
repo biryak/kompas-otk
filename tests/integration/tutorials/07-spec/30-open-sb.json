@@ -1,0 +1,5 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.cdw", "read_only": false}, "note": "И18: СБ, сборка изменена, пока он был закрыт — одна попытка"},
+ {"tool": "kompas_status", "args": {}}
+]

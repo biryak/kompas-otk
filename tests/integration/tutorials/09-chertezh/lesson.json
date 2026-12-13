@@ -1,0 +1,6 @@
+{
+ "inputs": [
+  "Азбука_КОМПАС-График/2.Опора_вала/Опора_вала.m3d"
+ ],
+ "left_out": "27-open1, 28-tt-probe: a probe on the spoiled sheet 1 — opening it crashed KOMPAS in the pass and again in the replay (crash B, k2DDoc 0x1801ab, docs/perf/CRASHES.md); a known KOMPAS crash is not repeated on every run"
+}

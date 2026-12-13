@@ -1,0 +1,11 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Опора_ОМТ-02.002.cdw}"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "save": true}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "save": true}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "save": true}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "save": true}, "allow_error": true},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

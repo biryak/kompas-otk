@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[-1].obj}", "params": {"direction": "reverse"}}, "as": "fe", "allow_error": true, "note": "шаг 15: вырез ушёл вниз (-Y) и пробил стенку; развернуть"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -1, 0]}, "allow_error": true, "note": "дно полости: ждём y=38, площадь 1661.9"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Корпус.m3d}", "items": [{"name": "H_bore", "value": 38, "note": "Глубина полости Ø46 от оси корпуса, из урока (ВГТУ, ЛР 2)"}, {"obj": "${t.tree[-1].obj}", "name": "v71", "expr": "H_bore"}]}, "as": "vs", "allow_error": true, "note": "глубина выреза - переменная детали"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[-1].obj}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 1, 0], "extreme": "max_y", "expect_count": 1}, "as": "top", "note": "шаг 16: торец верхнего фланца Ø60"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Корпус.m3d}", "face": "${top.candidates[0].topo}", "at": [0, 0], "thread": "M42x2", "depth": 24, "end": "flat", "name": "Отв_резьбовое_M42x2"}, "as": "h", "allow_error": true, "note": "шаг 16: резьбовое отверстие М42х2 от торца до полости (62-38=24); зенковки и 'до объекта' у инструмента нет"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${h.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "holes", "mass", "bbox", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "created_by": "${h.created[0]}"}, "allow_error": true, "note": "грань отверстия: радиус"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}}
+]

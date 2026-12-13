@@ -1,0 +1,7 @@
+[
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "view": 1, "y": 170}, "note": "убрать вид спереди с графы 26"},
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "view": 2, "y": 98}},
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "base_view": 2, "line": [160, 0, -160, 0], "letter": "А", "x": 215}, "as": "s", "allow_error": true, "note": "вместо половины вида с половиной разреза (прямоугольник + местный разрез) - полный разрез А-А справа"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж_РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-2-section.png"}}
+]

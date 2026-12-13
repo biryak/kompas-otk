@@ -1,0 +1,221 @@
+{
+ "standard": "ГОСТ 8820-69",
+ "edition": "ГОСТ 8820-69* (взамен ГОСТ 8820-58). Переиздание (июль 1989 г.) с Изменением № 1, утвержденным в июне 1980 г. (ИУС 9-80)",
+ "status": "Not stated on the fetched page (page shows only: утвержден Постановлением Комитета стандартов, мер и измерительных приборов при СМ СССР от 08.12.1969 № 1327, срок введения с 01.07.71)",
+ "tables": [
+  {
+   "name": "Таблица 1 — канавки при шлифовании по цилиндру и торцу (п. 1; черт. 1–6): А. по цилиндру — а) наружное (черт. 1, исполнения 1 и 2), б) внутреннее (черт. 2); Б. по торцу — а) наружное (черт. 3), б) внутреннее (черт. 4); В. по цилиндру и торцу — а) наружное (черт. 5, исполнения 1–4), б) внутреннее (черт. 6)",
+   "columns": [
+    "b_isp_1_2",
+    "b_isp_3",
+    "d1",
+    "d2",
+    "h",
+    "r",
+    "r1",
+    "d"
+   ],
+   "column_meaning": {
+    "b_isp_1_2": "b для исполнения 1; 2 (ширина канавки), мм",
+    "b_isp_3": "b для исполнения 3, мм ('-' = нет значения в стандарте)",
+    "d1": "Наружное шлифование d1 (диаметр дна канавки), as written",
+    "d2": "Внутреннее шлифование d2, as written",
+    "h": "h, мм",
+    "r": "r, мм",
+    "r1": "r1, мм",
+    "d": "d ≈ (диапазон диаметров, мм), as written"
+   },
+   "rows": [
+    [
+     1,
+     "-",
+     "d - 0,3",
+     "d + 0,3",
+     0.2,
+     0.3,
+     0.2,
+     "≤ 10"
+    ],
+    [
+     1.6,
+     "-",
+     "d - 0,3",
+     "d + 0,3",
+     0.2,
+     0.5,
+     0.3,
+     "≤ 10"
+    ],
+    [
+     2,
+     "-",
+     "d - 0,5",
+     "d + 0,5",
+     0.3,
+     0.5,
+     0.3,
+     "≤ 10"
+    ],
+    [
+     3,
+     1.5,
+     "d - 0,5",
+     "d + 0,5",
+     0.3,
+     1,
+     0.5,
+     "> 10 - 50"
+    ],
+    [
+     5,
+     2.25,
+     "d - 1",
+     "d + 1",
+     0.5,
+     1.6,
+     0.5,
+     "> 50 - 100"
+    ],
+    [
+     8,
+     2.8,
+     "d - 1",
+     "d + 1",
+     0.5,
+     2,
+     1,
+     "> 100"
+    ],
+    [
+     10,
+     5.0,
+     "d - 1",
+     "d + 1",
+     0.5,
+     3,
+     1,
+     "> 100"
+    ]
+   ],
+   "merged_cells_expanded": "Source cells span rows (rowspan in HTML); each spanned value was copied into every row it covers: d1/d2/h for rows b=1,1.6 (d∓0,3; 0,2), b=2,3 (d∓0,5; 0,3), b=5,8,10 (d∓1; 0,5); r 0,5 for b=1.6,2; r1 0,3 for b=1.6,2; r1 0,5 for b=3,5; r1 1 for b=8,10; d '≤ 10' for b=1,1.6,2; d '> 100' for b=8,10.",
+   "table_notes": [
+    "1. При шлифовке на одной детали нескольких различных диаметров рекомендуется применять канавки одного размера.",
+    "2. При ширине канавки b ≤ 2 мм допускается применять закругления с обеих сторон, равные r.",
+    "3. Допускается применять другие размеры канавок, исходя из прочностных или конструктивных особенностей изделия."
+   ]
+  },
+  {
+   "name": "Таблица 1а — для исполнения 4 (шлифование по цилиндру и торцу, наружное, черт. 5) (Измененная редакция, Изм. № 1)",
+   "columns": [
+    "b",
+    "d1",
+    "h",
+    "bc",
+    "c",
+    "r2"
+   ],
+   "column_meaning": {
+    "b": "b, мм",
+    "d1": "d1, as written",
+    "h": "h, мм",
+    "bc": "bc, мм (as in header)",
+    "c": "с, мм (Cyrillic 'с' in source header)",
+    "r2": "r2, мм"
+   },
+   "rows": [
+    [
+     1.1,
+     "d - 0,2",
+     0.1,
+     0.5,
+     0.8,
+     0.2
+    ],
+    [
+     2.2,
+     "d - 0,4",
+     0.2,
+     1.0,
+     1.5,
+     0.4
+    ],
+    [
+     4.3,
+     "d - 0,6",
+     0.3,
+     1.5,
+     3.3,
+     0.6
+    ],
+    [
+     6.4,
+     "d - 0,8",
+     0.4,
+     2.3,
+     5.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "Таблица 2 — канавки при плоском шлифовании (п. 2, черт. 7)",
+   "columns": [
+    "b1",
+    "h1",
+    "r2"
+   ],
+   "column_meaning": {
+    "b1": "b1, мм",
+    "h1": "h1, мм",
+    "r2": "r2, мм"
+   },
+   "rows": [
+    [
+     2,
+     1.6,
+     0.5
+    ],
+    [
+     3,
+     2.0,
+     1.0
+    ],
+    [
+     5,
+     3.0,
+     1.6
+    ]
+   ]
+  }
+ ],
+ "notes": "Clause 1: forms and sizes per черт. 1–6 and табл. 1 and 1а (for исполнение 4). Clause 2: flat grinding per черт. 7 and табл. 2. Clause 3: предельные отклонения и шероховатость канавок назначаются исходя из конструктивных требований. Clause 4 excluded (Изм. № 1). Clause 1а (scope) added by Изм. № 1. Expressions like 'd - 0,3' kept exactly as on the page (hyphen-minus as in source). Raw page saved in scratchpad gost/raw/meganorm_8820.htm.",
+ "provenance": {
+  "checked_on": "2026-11-23",
+  "method": "два независимых прохода по тексту стандарта, ячейка к ячейке; расхождения разобраны по скану",
+  "pass1": {
+   "source": "https://meganorm.ru/Data2/1/4294821/4294821375.htm",
+   "also": null
+  },
+  "pass2": {
+   "source": "https://standartgost.ru/g/ГОСТ_8820-69 (page scans https://img2.standartgost.ru/images/g/Data2/1/4294821/4294821375.files/4.gif [С.4: табл. 1, 1а] and 5.gif [С.5: табл. 2]; 1.gif title page with edition)",
+   "edition": "ГОСТ 8820-69*, переиздание (июль 1989 г.) с Изменением № 1, утв. в июне 1980 г. (ИУС 9-80); © Издательство стандартов, 1990"
+  },
+  "resolved": [],
+  "doubtful": [
+   "Table 1 column d: source HTML shows '£ 10' and '£' in note 2 — a Symbol-font rendering of '≤'; transcribed as '≤ 10' / 'b ≤ 2'.",
+   "Table 1 merged cells: values assigned to rows from HTML rowspan attributes; the drawings (images) were not inspected, so the rowspan layout of the HTML conversion is trusted.",
+   "Table 1a: meaning/position of bc, с, r2 is defined only on черт. 5 (image), not in text; column names given exactly as headers.",
+   "Single source: mirrors files.stroyinf.ru and gostrf.com were unreachable (connection refused); docs.cntd.ru redirects to login. No second-source cross-check done.",
+   "Table 1 b_isp_3 for b=1, 1.6, 2 is '-' in the source (no value); kept as string '-'.",
+   "Таблица 1а, заголовок столбца 'bc' (по схеме): в скане это b с подстрочным индексом, читается как b₁ (на черт. 5 исп. 4 тоже обозначено b₁); значения записаны в ключ 'bc' по схеме.",
+   "Таблица 1а, r2 для b=4,3: в скане '0 6' (запятая не пропечатана) — принято 0,6.",
+   "Таблица 1а, d1 для b=6,4: бледная печать 'd −0,8' — принято 'd - 0,8'.",
+   "Таблица 1, b_isp_3 для b=10: в скане '5,0' (записано 5.0)."
+  ],
+  "polynom": {
+   "checked_on": "2026-11-23",
+   "source": "КОМПАС-3D v25, Libs\\PolynomLib\\DATA\\vault\\DataSets (VaultTAB.mdb, PartLib.mdb: «Конструктивные элементы» библиотеки «Стандартные изделия»), только чтение",
+   "result": "совпало: b → d − d1, h, r, r1 (табл. 1), b1 → h1, r2 (табл. 2), исполнение 4 (d − d1, h, r2, b1, c), b исп. 3."
+  }
+ }
+}

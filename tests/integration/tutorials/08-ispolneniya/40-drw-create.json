@@ -1,0 +1,9 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "шаг Ч1: чертёж A3 горизонтально"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Контактный_элемент.a3d", "views": ["top"], "scale": 2.5}, "allow_error": true, "note": "шаг Ч2-3: один вид «Сверху» 2,5:1"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Контактный_элемент.a3d", "views": ["front", "top"], "scale": 2.5, "x": 80, "y": 220}, "as": "v", "allow_error": true, "note": "с обязательным видом спереди"},
+ {"tool": "inspect_model", "args": {"doc": "${d.document.doc}"}},
+ {"tool": "kompas_status", "args": {}}
+]

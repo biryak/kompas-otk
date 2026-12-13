@@ -1,0 +1,20 @@
+[
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "Л1: новая деталь"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "name": "Лопасть"}, "note": "Л1: наименование"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Лопасть.m3d"}, "as": "sv", "note": "Л1: сохранить"},
+ {"tool": "aux_plane", "args": {"doc": "${sv.document.doc}", "kind": "offset", "base": "XY", "offset": 200, "name": "Плоскость_спиралей"}, "as": "pl", "note": "Л3: смещённая плоскость 200 от XY"},
+ {"tool": "inspect_check", "args": {"doc": "${sv.document.doc}", "measure": ["${pl.created[0]}", "XY"]}, "allow_error": true, "note": "куда легла"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${pl.created[0]}", "sections": []}, "as": "pv", "note": "Л4: переменная смещения плоскости"},
+ {"tool": "variables_set", "args": {"doc": "${sv.document.doc}", "items": [{"name": "L", "value": 200, "note": "шаг спиралей, мм (урок 3 Азбуки)"}, {"name": "Diam", "value": 500, "note": "диаметр спиралей, мм (урок 3 Азбуки)"}]}, "note": "Л4: главные переменные"},
+ {"tool": "variables_set", "args": {"doc": "${sv.document.doc}", "items": [{"obj": "${pl.created[0]}", "name": "${pv.variables[1].name}", "expr": "L"}]}, "allow_error": true, "note": "Л4: смещение плоскости = L"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "ZX", "name": "Проба_оси_ZX", "parametric": false, "entities": [{"type": "line", "x1": 0, "y1": 0, "x2": 50, "y2": 0}, {"type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 30}]}, "as": "pr", "note": "проба: куда смотрят оси эскиза на ZX"},
+ {"tool": "select", "args": {"doc": "${sv.document.doc}", "kind": "edge", "curve_type": "line"}, "note": "линии эскиза в глобальных координатах"},
+ {"tool": "feature_edit", "args": {"doc": "${sv.document.doc}", "obj": "${pr.created[0]}", "delete": true}, "note": "убрать пробу"},
+ {"tool": "aux_plane", "args": {"doc": "${sv.document.doc}", "kind": "angle", "base": "ZX", "line": "Z", "angle": 30, "name": "Пл_30"}, "as": "a30", "note": "проба: плоскость через ось Z под 30 к ZX"},
+ {"tool": "inspect_check", "args": {"doc": "${sv.document.doc}", "measure": ["${a30.created[0]}", "ZX"]}, "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "${a30.created[0]}", "name": "Проба_оси_30", "parametric": false, "entities": [{"type": "line", "x1": 0, "y1": 0, "x2": 50, "y2": 0}, {"type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 30}]}, "as": "pr2", "note": "проба: оси эскиза на плоскости под углом"},
+ {"tool": "select", "args": {"doc": "${sv.document.doc}", "kind": "edge", "curve_type": "line"}, "note": "линии эскиза в глобальных координатах"},
+ {"tool": "feature_edit", "args": {"doc": "${sv.document.doc}", "obj": "${pr2.created[0]}", "delete": true}, "note": "убрать пробу"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "sections": ["tree", "variables"]}},
+ {"tool": "doc_save", "args": {"doc": "${sv.document.doc}"}}
+]

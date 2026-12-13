@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[24].obj}", "delete": true}, "note": "удалить массив ножек: копии вышли без уклона [Т.6: since wave П the server refuses that pattern before KOMPAS makes it (12-korpus[1]: the copies would come out without the draft) — nothing to delete]", "allow_error": true},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Корпус.m3d}", "obj": "${t.tree[17].obj}", "delete": true}, "note": "удалить уклон одной ножки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t2"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Корпус.m3d}", "kind": "circular", "features": ["${t2.tree[16].obj}", "${t2.tree[22].obj}"], "axis": "Y", "count": 4, "name": "Массив_ножек_4"}},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "face", "surface_type": "cylinder", "radius_mm": 25, "expect_count": 4}, "as": "f"},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Корпус.m3d}", "kind": "draft", "faces": ["${f.candidates[0].topo}", "${f.candidates[1].topo}", "${f.candidates[2].topo}", "${f.candidates[3].topo}"], "base": "ZX", "angle": 10, "name": "Уклон_ножек_10"}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус.m3d}", "view": "iso", "fit": true, "size": 800, "save_to": "${work}/model-korpus-2.png"}}
+]

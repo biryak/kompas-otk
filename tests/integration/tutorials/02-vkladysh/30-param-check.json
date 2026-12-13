@@ -1,0 +1,18 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вкладыш.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/vkladysh-iso.png"}, "allow_error": true, "note": "картинка построенной детали"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вкладыш_результат.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/sample-iso.png"}, "allow_error": true, "note": "картинка образца"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Вкладыш.m3d}", "items": [{"name": "A", "value": 60}]}, "as": "v60", "allow_error": true, "note": "проверка связи: угол вращения A 45 -> 60"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "bbox", "errors", "variables"]}, "note": "после A=60"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[2].obj}", "sections": []}, "note": "операция вращения после A=60"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[14].obj}", "sections": []}, "note": "плоскость отверстий после A=60"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${t.tree[14].obj}", "XY"]}, "note": "плоскость отверстий осталась в XY?"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${t.tree[18].obj}"}, "allow_error": true, "note": "грани сквозного отверстия после A=60"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${t.tree[22].obj}"}, "allow_error": true, "note": "грани глухого отверстия после A=60"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -0.5, 0.866025]}, "allow_error": true, "note": "боковые грани после A=60 (нормаль под 30 град)"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${t.tree[5].obj}"}, "allow_error": true, "note": "грани проточки после A=60"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Вкладыш.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/vkladysh-iso-A60.png"}, "allow_error": true, "note": "картинка при A=60"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Вкладыш.m3d}", "items": [{"name": "A", "value": 45}]}, "allow_error": true, "note": "вернуть A=45"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "bbox", "errors", "variables"]}, "note": "после возврата A=45"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Ось.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Ось.m3d}", "obj": "${t.tree[8].obj}", "delete": true}, "note": "резьба встала у буртика, а не на конце: перестроить вал от торца"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Ось.m3d}", "obj": "${t.tree[7].obj}", "delete": true}},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Ось.m3d}", "obj": "${t.tree[6].obj}", "delete": true}},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Ось.m3d}", "obj": "${t.tree[5].obj}", "delete": true}},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Ось.m3d}", "kind": "offset", "base": "ZX", "offset": 150, "reverse": true, "name": "Пл_торец_150"}, "as": "pl"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Ось.m3d}", "plane": "${pl.created[0]}", "name": "Эскиз_D1_50", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 25}], "dimensions": [{"type": "diameter", "of": "e0", "var": "os_D1"}]}, "as": "s3"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Ось.m3d}", "sketch": "${s3.created[0]}", "depth": 100, "name": "Вал_D50_H2_100"}, "as": "x3"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Ось.m3d}", "sections": ["bbox", "mass"]}}
+]

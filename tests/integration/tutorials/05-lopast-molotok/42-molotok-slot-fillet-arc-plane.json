@@ -1,0 +1,15 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${t.tree[12].obj}", "curve_type": "other", "expect_count": 8}, "as": "e", "note": "М10: кромки паза сверху и снизу"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Молоток.m3d}", "kind": "fillet", "size": 1, "edges": ["${e.candidates[0].topo}", "${e.candidates[1].topo}", "${e.candidates[2].topo}", "${e.candidates[3].topo}", "${e.candidates[4].topo}", "${e.candidates[5].topo}", "${e.candidates[6].topo}", "${e.candidates[7].topo}"], "name": "Скругление_паза_R1"}, "as": "f", "allow_error": true, "note": "М10: R1 по краям паза (в уроке по одному ребру с каждой стороны, здесь все 8)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["mass", "errors"]}},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Молоток.m3d}", "plane": "XY", "name": "Эскиз_осевая_дуга", "entities": [{"type": "line", "id": "h", "x1": 0, "y1": 0, "x2": 40, "y2": 0, "axis": true}, {"type": "arc", "id": "a", "xc": 0, "yc": -87.5, "r": 87.5, "a1": 90, "a2": 36.869898, "ccw": false}], "constraints": [{"type": "fix", "a": "h:start"}, {"type": "coincident", "a": "a:start", "b": "h:start"}, {"type": "tangent", "a": "a", "b": "h"}], "dimensions": [{"type": "horizontal", "a": "a:start", "b": "a:end", "var": "AX"}, {"type": "vertical", "a": "a:end", "b": "a:start", "var": "AY"}]}, "as": "sa", "allow_error": true, "note": "М11: осевая линия на XY: вспомогательная горизонталь и касательная к ней дуга, размеры 70 и 35"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "obj": "${sa.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${sa.created[0]}"}, "allow_error": true},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Молоток.m3d}", "kind": "three_points", "points": [[70, -35, 0], [70, -35, 10], [78, -29, 0]], "name": "Пл_перпендикулярная"}, "as": "pp", "allow_error": true, "note": "М12: плоскость через конец дуги перпендикулярно ей — способа нет, по трём посчитанным точкам"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Молоток.m3d}", "plane": "${pp.created[0]}", "name": "Проба_оси_перп", "parametric": false, "entities": [{"type": "line", "x1": 0, "y1": 0, "x2": 50, "y2": 0}, {"type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 30}]}, "as": "pr", "allow_error": true, "note": "проба: оси эскиза на этой плоскости"},
+ {"tool": "select", "args": {"doc": "${doc:Молоток.m3d}", "kind": "edge", "created_by": "${pr.created[0]}"}, "allow_error": true},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Молоток.m3d}", "obj": "${pr.created[0]}", "delete": true}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Молоток.m3d}", "sections": ["tree"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Молоток.m3d}"}}
+]

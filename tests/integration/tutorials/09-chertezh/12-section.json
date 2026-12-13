@@ -1,0 +1,5 @@
+[
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "base_view": 2, "kind": "cut_view", "line": [-57, 0, 57, 0], "letter": "Б", "x": 100, "y": 212}, "as": "s", "allow_error": true, "note": "простой разрез Б-Б через ось центрального отверстия (ступенчатого нет)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}"}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/mine-1-views.png"}, "allow_error": true}
+]

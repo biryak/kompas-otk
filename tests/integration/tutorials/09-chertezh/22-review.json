@@ -1,0 +1,4 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "sections": ["review"]}, "allow_error": true, "note": "ревизия листа, на котором ТТ стоят за рамкой"},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "cells": {}, "refresh": false}, "allow_error": true}
+]

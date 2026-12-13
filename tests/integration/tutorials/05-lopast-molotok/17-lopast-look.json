@@ -1,0 +1,6 @@
+[
+ {"tool": "view_capture", "args": {"doc": "${doc:Лопасть.m3d}", "view": "iso", "fit": true, "save_to": "${work}/lopast-loft30-b-iso.png"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Лопасть.m3d}", "view": "front", "fit": true, "save_to": "${work}/lopast-loft30-b-front.png"}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face"}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "curve_type": "other"}}
+]

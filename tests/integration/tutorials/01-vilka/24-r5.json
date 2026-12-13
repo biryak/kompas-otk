@@ -1,0 +1,15 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [17.0, 0.0, -28.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b0", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [-17.0, 0.0, -28.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b1", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [17.0, 0.0, 28.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b2", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [-17.0, 0.0, 28.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b3", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [17.0, 0.0, -20.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b4", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [17.0, 16.0, 20.0], "expect_count": 1, "direction": [0.0, -1.0, 0.0], "length_mm": 16.0}, "as": "b5", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [-17.0, 0.0, 20.0], "expect_count": 1, "direction": [0.0, 1.0, 0.0], "length_mm": 16.0}, "as": "b6", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line", "at": [-17.0, 16.0, -20.0], "expect_count": 1, "direction": [0.0, -1.0, 0.0], "length_mm": 16.0}, "as": "b7", "allow_error": true, "note": "шаг 39: вертикальное ребро основания - по месту"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Вилка.m3d}", "kind": "fillet", "size": 5, "edges": ["${b0.candidates[0].topo}", "${b1.candidates[0].topo}", "${b2.candidates[0].topo}", "${b3.candidates[0].topo}", "${b4.candidates[0].topo}", "${b5.candidates[0].topo}", "${b6.candidates[0].topo}", "${b7.candidates[0].topo}"]}, "allow_error": true, "note": "шаг 39: скругление R5 восьми рёбер"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "line"}, "note": "line"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "arc"}, "note": "arc"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "circle"}, "note": "circle"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "edge", "curve_type": "other"}, "note": "other"}
+]

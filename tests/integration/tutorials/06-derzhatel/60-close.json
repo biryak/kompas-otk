@@ -1,0 +1,6 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "save": true}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "save": true}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

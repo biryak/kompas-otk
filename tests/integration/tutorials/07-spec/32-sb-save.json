@@ -1,0 +1,5 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}, "note": "сохранить мою копию СБ (КОМПАС перестроил её при открытии)"},
+ {"tool": "kompas_status", "args": {}}
+]

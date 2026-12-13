@@ -1,0 +1,61 @@
+[
+ {
+  "tool": "inspect_model",
+  "args": {
+   "doc": "${doc:Лопасть.m3d}",
+   "sections": [
+    "tree"
+   ]
+  },
+  "as": "t"
+ },
+ {
+  "tool": "select",
+  "args": {
+   "doc": "${doc:Лопасть.m3d}",
+   "kind": "edge",
+   "curve_type": "other"
+  },
+  "as": "e_orthogonal"
+ },
+ {
+  "tool": "part_sweep_loft",
+  "args": {
+   "doc": "${doc:Лопасть.m3d}",
+   "kind": "sweep",
+   "op": "cut",
+   "profile": "${t.tree[13].obj}",
+   "path": [
+    "${e_orthogonal.candidates[0].topo}"
+   ],
+   "shift": "orthogonal",
+   "name": "Проба_траектория_orthogonal"
+  },
+  "as": "sw_orthogonal",
+  "allow_error": true,
+  "note": "проба: вырез по траектории вдоль винтового ребра лопасти 1, shift=orthogonal"
+ },
+ {
+  "tool": "inspect_model",
+  "args": {
+   "doc": "${doc:Лопасть.m3d}",
+   "sections": [
+    "tree",
+    "mass",
+    "bodies",
+    "errors"
+   ]
+  },
+  "allow_error": true
+ },
+ {
+  "tool": "feature_edit",
+  "args": {
+   "doc": "${doc:Лопасть.m3d}",
+   "obj": "${sw_orthogonal.created[0]}",
+   "delete": true
+  },
+  "allow_error": true,
+  "note": "убрать пробу, если КОМПАС её принял: пасс получил отказ, а под нагрузкой проба иногда проходит и вырезает лопасть (рёбер 11 вместо 12, s125)"
+ }
+]

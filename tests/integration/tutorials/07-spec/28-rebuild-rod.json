@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_save", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}, "note": "сохранить мою копию чертежа Стержня (КОМПАС перестроил её при открытии)"},
+ {"tool": "drw_rebuild", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}, "allow_error": true, "note": "И17: перестроить чертёж детали"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

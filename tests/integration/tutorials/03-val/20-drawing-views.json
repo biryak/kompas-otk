@@ -1,0 +1,7 @@
+[
+ {"tool": "kompas_status", "args": {"workflow": "make_drawing", "workflow_args": {"model_path": "${work}/Вал червячный.m3d"}}, "allow_error": true, "note": "сценарий сервера для чертежа"},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "чертёж A3"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Вал червячный.m3d", "views": ["front"], "scale": "auto"}, "as": "v", "allow_error": true, "note": "главный вид вдоль оси"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Вал червячный.cdw"}, "as": "ds"},
+ {"tool": "inspect_model", "args": {"doc": "${ds.document.doc}", "sections": ["tree"]}, "allow_error": true}
+]

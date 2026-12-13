@@ -1,0 +1,6 @@
+[
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "ZX", "name": "Эскиз_D1", "entities": [{"type": "circle", "xc": 0, "yc": 0, "r": 25}]}, "as": "s3", "note": "D1=50"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Втулка.m3d}", "sketch": "${s3.created[0]}", "op": "cut", "through": true, "direction": "both", "name": "Отв_D50_насквозь"}, "as": "x3", "allow_error": true},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "XY", "name": "Эскиз_ребро", "parametric": false, "entities": [{"type": "line", "x1": 35, "y1": -35, "x2": 45, "y2": 0}]}, "as": "s4", "note": "отрезок ребра - принят"},
+ {"tool": "part_thread_rib_draft", "args": {"doc": "${doc:Втулка.m3d}", "kind": "rib", "sketch": "${s4.created[0]}", "thickness": 10, "name": "Ребро_10"}, "as": "rib", "allow_error": true}
+]

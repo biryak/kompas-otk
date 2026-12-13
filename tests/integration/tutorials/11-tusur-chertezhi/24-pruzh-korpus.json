@@ -1,0 +1,10 @@
+[
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}", "cells": {"material": "Сталь 10 ГОСТ 1050-2013"}}, "allow_error": true, "note": "материал из урока - текстом, модели нет"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}"}},
+ {"tool": "export", "args": {"sources": ["${doc:Пружина_РТФ1.000000.002.cdw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Пружина_РТФ1.000000.002.cdw}"}},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A3", "orientation": "landscape"}, "as": "d", "note": "ЛР2 5: Корпус, А3"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Корпус_РТФ1.000000.001.cdw"}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "model_path": "${work}/Корпус.m3d", "views": ["front", "top", "left"], "scale": 0.4, "x": 95, "y": 185, "gap": 25}, "as": "v"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "fit": true, "size": 1400, "save_to": "${work}/korpus-1-views.png"}}
+]

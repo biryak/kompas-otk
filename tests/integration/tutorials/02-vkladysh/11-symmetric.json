@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[2].obj}", "params": {"angle": 45, "symmetric": true}}, "allow_error": true, "note": "шаг 7: попытка включить 'симметрично' через feature_edit"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Вкладыш.m3d}", "items": [{"name": "A", "value": 45, "note": "Угол вращения вкладыша, град (из урока)"}]}, "allow_error": true, "note": "переменная детали A = 45"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Вкладыш.m3d}", "items": [{"obj": "${t.tree[2].obj}", "name": "v23", "expr": "A/2"}, {"obj": "${t.tree[2].obj}", "name": "v24", "expr": "A/2"}]}, "allow_error": true, "note": "шаг 7 (обход): угол в прямом и обратном направлении = A/2 через переменные операции"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[2].obj}", "sections": []}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["bbox", "mass", "variables", "errors"]}}
+]

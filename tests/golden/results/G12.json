@@ -1,0 +1,15 @@
+{
+ "id": "G12",
+ "files": 20,
+ "max_step_rel_error": 1.6960274158935725e-16,
+ "pdf_pages": [
+  3,
+  1,
+  1,
+  1,
+  1
+ ],
+ "sources_unchanged": true,
+ "dxf_files": 5,
+ "dxf_units": "mm ($INSUNITS 4, fixed from 1)"
+}

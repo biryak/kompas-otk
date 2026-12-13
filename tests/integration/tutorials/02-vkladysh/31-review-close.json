@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["mass", "bbox", "properties", "holes", "review"]}, "allow_error": true, "note": "итог и ревизия построенной детали"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}"}, "allow_error": true, "note": "проверка геометрии построенной детали"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Вкладыш.m3d}"}, "allow_error": true, "note": "закрыть свою деталь (сохранена)"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Вкладыш_результат.m3d}"}, "allow_error": true, "note": "закрыть образец без сохранения"},
+ {"tool": "doc_list", "args": {}}
+]

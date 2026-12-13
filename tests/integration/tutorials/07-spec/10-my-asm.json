@@ -1,0 +1,9 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.a3d", "read_only": false}, "as": "a", "note": "моя копия сборки"},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["components", "properties", "mass", "errors"]}, "allow_error": true},
+ {"tool": "asm_bom", "args": {"doc": "${a.document.doc}"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${a.document.doc}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "kompas_status", "args": {}}
+]

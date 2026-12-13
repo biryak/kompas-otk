@@ -1,0 +1,18 @@
+[
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 5}]}, "allow_error": true, "note": "шаг Д11 иначе: ссылка не записалась, H = 5 числом в -01"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "properties", "embodiment"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "create", "number": "02"}, "allow_error": true, "note": "шаг Д13: -02 на основе -01 (текущее -01)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment"]}, "as": "t"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Контакт.m3d}", "items": [{"name": "H", "value": 6}]}, "allow_error": true, "note": "шаг Д16: H = 6 в -02"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["variables", "mass", "bbox", "embodiment"]}},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[4].obj}", "delete": true}, "allow_error": true, "note": "шаг Д14-15 иначе: правки эскиза нет — удалить Элемент вращения:2 в -02"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[3].obj}", "delete": true}, "allow_error": true, "note": "и Эскиз:3 в -02"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Контакт.m3d}", "plane": "XY", "name": "Эскиз:4", "entities": [{"id": "p", "type": "polyline", "points": [[0, 0], [0, 5], [-1, 5], [-6, 0]], "closed": true}], "constraints": [{"type": "fix", "a": "p.0:start"}], "dimensions": [{"type": "length", "of": "p.3", "var": "L_apex", "expr": "H"}, {"type": "length", "of": "p.0", "var": "R_cone"}, {"type": "length", "of": "p.1", "var": "L_cyl"}]}, "as": "sk", "allow_error": true, "note": "шаг Д15: вместо дуги два отрезка, H — от начала координат до вершины"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Контакт.m3d}", "sketch": "${sk.created[0]}", "axis": "X"}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment", "sketches"]}},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 1}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment"]}, "note": "-01 после правок в -02"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "activate", "index": 0}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment"]}, "note": "базовое после правок в -02"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}}
+]

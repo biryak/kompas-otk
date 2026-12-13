@@ -1,0 +1,6 @@
+[
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_close", "args": {"doc": "${doc:Молоток.m3d}"}, "allow_error": true, "note": "закрыть свою деталь (сохранена)"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Молоток_результат.m3d}"}, "allow_error": true, "note": "закрыть образец без сохранения"},
+ {"tool": "doc_list", "args": {}}
+]

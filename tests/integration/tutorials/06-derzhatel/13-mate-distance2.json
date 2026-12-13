@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components", "errors"]}, "as": "im", "note": "после отказа: недействительное сопряжение осталось в сборке"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["review"]}, "note": "что говорит ревизия про недействительное сопряжение"},
+ {"tool": "asm_edit", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "action": "delete_mate", "target": "${im.mates[1].obj}"}, "note": "убираю оставшееся недействительное сопряжение"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[1].obj}", "surface_type": "plane", "normal": [0, 0, 1], "extreme": "max_z", "expect_count": 1}, "as": "ot"},
+ {"tool": "select", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "face", "created_by": "${im.components[0].obj}", "surface_type": "plane", "normal": [0, 0, -1], "expect_count": 1}, "as": "sb", "note": "нижний торец Стержня (z=0)"},
+ {"tool": "asm_mate", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "kind": "distance", "obj1": "${ot.candidates[0].topo}", "obj2": "${sb.candidates[0].topo}", "value": 63}, "as": "m2", "allow_error": true, "note": "шаг 11 иначе: 63 от нижнего торца Стержня = 10 от границы сгиба (73-10)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}", "sections": ["components"]}, "as": "im2"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}}
+]

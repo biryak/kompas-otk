@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${t.tree[-1].obj}", "delete": true}, "note": "убрать проушину, построенную вниз"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t2"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${t2.tree[-1].obj}", "delete": true}, "note": "и её эскиз"},
+ {"tool": "select", "args": {"doc": "${doc:Вилка.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "f"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${f.candidates[0].topo}", "entities": [{"type": "line", "id": "l1", "x1": -20, "y1": 0, "x2": -20, "y2": -54}, {"type": "arc", "id": "a", "xc": 0, "yc": -54, "r": 20, "a1": 180, "a2": 360, "ccw": true}, {"type": "line", "id": "l2", "x1": 20, "y1": -54, "x2": 20, "y2": 0}, {"type": "line", "id": "l3", "x1": 20, "y1": 0, "x2": -20, "y2": 0}], "constraints": [{"type": "coincident", "a": "l1:end", "b": "a:start"}, {"type": "coincident", "a": "a:end", "b": "l2:start"}, {"type": "coincident", "a": "l2:end", "b": "l3:start"}, {"type": "coincident", "a": "l3:end", "b": "l1:start"}, {"type": "tangent", "a": "l1", "b": "a"}, {"type": "tangent", "a": "l2", "b": "a"}, {"type": "fix", "a": "l1:start"}, {"type": "fix", "a": "l3:start"}], "dimensions": [{"type": "length", "of": "l1", "var": "LUG"}]}, "as": "s3", "allow_error": true, "note": "шаги 19-22, третья попытка: на грани X=40 оси эскиза x->Z, y->-Y"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "obj": "${s3.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s3.created[0]}", "depth": 16, "direction": "reverse"}, "as": "e3", "allow_error": true, "note": "шаг 23: выдавить на 16 внутрь"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["bbox", "mass", "errors"]}}
+]

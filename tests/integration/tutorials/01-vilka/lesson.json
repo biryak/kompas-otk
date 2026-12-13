@@ -1,0 +1,12 @@
+{
+ "inputs": [],
+ "result": [
+  {
+   "built": "Вилка.m3d",
+   "sample": "Азбука_КОМПАС-3D/1.Вилка/Вилка_результат.m3d",
+   "tol_pct": 0.01
+  }
+ ],
+ "density_table": true,
+ "result_required": true
+}

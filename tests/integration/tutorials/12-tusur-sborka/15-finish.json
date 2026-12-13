@@ -1,0 +1,14 @@
+[
+ {"tool": "drw_view_edit", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "view": 2, "y": 84}, "allow_error": true, "note": "раздвинуть: размер 300 лёг на вид сверху"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "sections": ["review"]}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "fit": true, "size": 1400, "save_to": "${work}/sb-7-final.png"}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}"}},
+ {"tool": "spec_edit", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}", "add": [{"section": "Документация", "designation": "РТФ1.000000.000 СБ", "name": "Сборочный чертеж", "format": "A3"}]}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}", "sections": ["review"]}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}", "cells": {}}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}", "fit": true, "size": 1400, "save_to": "${work}/spw-1.png"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "sections": ["review"]}, "note": "ревизия чертежа после сохранения спецификации"}
+]

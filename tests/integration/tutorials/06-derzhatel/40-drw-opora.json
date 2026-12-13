@@ -1,0 +1,13 @@
+[
+ {"tool": "doc_create", "args": {"kind": "drawing"}, "as": "d", "note": "Ч9: чертёж Опоры, A4"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Опора_ОМТ-02.002.m3d", "views": ["front", "bottom"], "scale": 2}, "as": "v", "note": "Ч10-Ч11: вид снизу 2:1; вместо вида по стрелке А - обязательный вид спереди (та же проекция вдоль оси отверстия)"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Опора_ОМТ-02.002.cdw"}, "as": "ds"},
+ {"tool": "drw_view_edit", "args": {"doc": "${ds.document.doc}", "view": 1, "name": "А"}, "allow_error": true, "note": "Ч11: проба - назвать вид «А» (стрелки взгляда всё равно нет)"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${ds.document.doc}", "view": 2, "dimensions": [{"kind": "linear", "p1": [5.25, 0, -22], "p2": [5.25, 0, 8], "orientation": "vertical", "offset": -40}, {"kind": "linear", "p1": [-10, 0, -1.5], "p2": [35, 0, -1], "orientation": "horizontal", "offset": 25, "suffix": "*"}, {"kind": "linear", "p1": [-10, 0, -3], "p2": [-10, 0, 0], "orientation": "vertical", "offset": -15}, {"kind": "linear", "p1": [-3.25, 0, 8], "p2": [3.25, 0, 8], "orientation": "horizontal", "offset": 12, "diameter_sign": true}]}, "as": "dm1", "allow_error": true, "note": "Ч12: размеры на виде снизу"},
+ {"tool": "drw_add_dimension", "args": {"doc": "${ds.document.doc}", "view": 1, "dimensions": [{"kind": "diameter", "center": [0, 0, -1.5], "radius": 10, "angle": 135}, {"kind": "diameter", "center": [0, 0, 8], "radius": 5.75, "angle": 225}, {"kind": "linear", "p1": [0, 0, 0], "p2": [25, 0, 0], "orientation": "horizontal", "offset": -20}, {"kind": "linear", "p1": [12.5, 10, -1], "p2": [12.5, -10, -1], "orientation": "vertical", "offset": 35, "suffix": "*"}, {"kind": "linear", "p1": [15, 1, -10], "p2": [15, -1, -10], "orientation": "vertical", "offset": 22}]}, "as": "dm2", "allow_error": true, "note": "Ч12: размеры на виде вдоль оси отверстия"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${ds.document.doc}", "lines": ["*Размеры для справок.", "Неуказанные предельные отклонения размеров H14, h14, ±IT14/2.", "Неуказанные радиусы скруглений 1 мм."], "general_roughness": {"text": "Ra 12,5", "method": "no_removal", "add_sign": false}}, "allow_error": true, "note": "Ч13: неуказанная шероховатость и ТТ (значения - из файла-образца урока)"},
+ {"tool": "inspect_model", "args": {"doc": "${ds.document.doc}", "sections": ["review"]}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${ds.document.doc}", "cells": {}}},
+ {"tool": "view_capture", "args": {"doc": "${ds.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/opora-1.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${ds.document.doc}"}}
+]

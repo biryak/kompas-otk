@@ -1,0 +1,8 @@
+[
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.cdw", "read_only": false}, "as": "d", "note": "моя копия СБ, модели не менялись"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${d.document.doc}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${d.document.doc}", "cells": {}, "refresh": false}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${d.document.doc}", "fit": true, "size": 1600, "save_to": "${work}/calls/sb-0-start.png"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

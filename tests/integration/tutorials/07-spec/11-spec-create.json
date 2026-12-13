@@ -1,0 +1,9 @@
+[
+ {"tool": "kompas_status", "args": {"workflow": "specification"}, "allow_error": true, "note": "есть ли сценарий"},
+ {"tool": "spec_create", "args": {"assembly": "${doc:Держатель_ОМТ-02.000.a3d}", "path": "${work}/Держатель_ОМТ-02.000.spw"}, "as": "s", "note": "С1: спецификация по сборке, Гайка ещё деталь"},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "cells": {}, "refresh": false}, "allow_error": true, "note": "основная надпись спецификации"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "fit": true, "size": 1600, "save_to": "${work}/calls/spw-1-created.png"}, "allow_error": true},
+ {"tool": "kompas_status", "args": {}}
+]

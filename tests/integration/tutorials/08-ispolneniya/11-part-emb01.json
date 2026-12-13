@@ -1,0 +1,10 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Контактный_элемент.a3d}"}, "note": "сборка пока не нужна"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "create", "number": "01"}, "as": "e", "allow_error": true, "note": "шаг Д3: исполнение -01 (урок: независимое)"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "variables", "mass", "bbox", "properties", "embodiment"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[5].obj}", "delete": true}, "note": "Т.6: Фаска:1 first — since wave П the server deletes the dependent features newest first itself only when asked (the pass deleted Элемент выдавливания:1 and the chamfer went with it)"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Контакт.m3d}", "obj": "${t.tree[4].obj}", "delete": true}, "allow_error": true, "note": "шаг Д4: удалить Элемент выдавливания:1 (Фаска зависит от него)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Контакт.m3d}", "sections": ["tree", "mass", "embodiment"]}, "as": "t2"},
+ {"tool": "embodiment", "args": {"doc": "${doc:Контакт.m3d}", "action": "list"}}
+]

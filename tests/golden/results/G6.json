@@ -1,0 +1,47 @@
+{
+ "id": "G6",
+ "state": "final",
+ "expected": {
+  "volume_mm3": 96182.9649258884,
+  "bbox_mm": [
+   100,
+   100,
+   10
+  ]
+ },
+ "measured": {
+  "volume_mm3": 96182.96492588837,
+  "mass_kg": 0.755613372457779,
+  "density_g_cm3": 7.855999999999998,
+  "material": "Сталь 10 ГОСТ 1050-2013",
+  "bbox_mm": [
+   100.0,
+   100.0,
+   10.0
+  ],
+  "tree": [
+   "Начало координат",
+   "Эск_крышка",
+   "Крышка",
+   "Отв_D9",
+   "Отв_массив"
+  ],
+  "kompas_settings": {
+   "CalculationMethod": 2,
+   "DensityMode": false,
+   "MassSettingMode": 0,
+   "AccuracyMassProperties": 25.510205081632655
+  }
+ },
+ "volume_rel_error": -3.025882023823969e-16,
+ "bbox_abs_error_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mass_rel_error": 2.938600784721268e-16,
+ "diff": [
+  "Крышка.v22",
+  "Отв_массив.v66"
+ ]
+}

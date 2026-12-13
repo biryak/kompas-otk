@@ -1,0 +1,10 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "drw_rebuild", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}, "allow_error": true, "note": "после ответа человека на окно"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "asm_bom", "args": {"doc": "${doc:Держатель_ОМТ-02.000.a3d}"}, "allow_error": true, "note": "видит ли сборка новый раздел Гайки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}", "sections": ["review"]}, "allow_error": true, "note": "обновилась ли открытая спецификация"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

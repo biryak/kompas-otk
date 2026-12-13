@@ -1,0 +1,11 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 30, "extreme": "min_x", "expect_count": 1}, "as": "e1", "note": "шаг 21: ребро стыка левого фланца"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 30, "extreme": "max_x", "expect_count": 1}, "as": "e2", "note": "шаг 21: ребро стыка правого фланца"},
+ {"tool": "select", "args": {"doc": "${doc:Корпус.m3d}", "kind": "edge", "curve_type": "other", "created_by": "${t.tree[4].obj}", "expect_count": 1}, "as": "e3", "note": "шаг 21: ребро стыка патрубка с цилиндром (ребро выбрано мной: в уроке оно на рисунке)"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Корпус.m3d}", "kind": "fillet", "edges": ["${e1.candidates[0].topo}", "${e2.candidates[0].topo}", "${e3.candidates[0].topo}"], "size": 3, "name": "Скругление_R3"}, "as": "fl", "allow_error": true, "note": "шаг 21: скругление R3 трёх рёбер"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["tree", "mass", "bbox", "errors", "holes", "sketches", "variables", "properties", "review"]}},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Корпус.m3d}"}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус.m3d}", "view": "iso", "fit": true, "size": 1000, "save_to": "${work}/calls/korpus-iso.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Корпус.m3d}"}, "note": "шаг 22: сохранить"}
+]

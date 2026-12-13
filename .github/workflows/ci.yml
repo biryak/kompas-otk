@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *"            # nightly: catches breakage from new dependency/runner versions
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest          # KOMPAS is NOT installed here: unit, contract and protocol tests only
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]   # pyproject: requires-python >=3.11,<3.14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests tools
+      - name: Unit and contract tests
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run pytest -q -rfE tests/unit tests/contract 2>&1 | tee pytest.log || {
+            grep -E "^(FAILED|ERROR) " pytest.log | head -20 | sed 's/^/::error title=pytest::/'
+            exit 1; }
+      - run: uv run python tools/build_mcpb.py
+        if: matrix.python == '3.13'
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.13'
+        with:
+          name: kompas-mcp-mcpb
+          path: dist/*.mcpb
+
+  # Live tests need a legally licensed KOMPAS-3D on a self-hosted runner (PLAN §10): isolated VM, snapshot
+  # rolled back after the run, approval required, no publishing secrets.
+  integration:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, windows, kompas-v25]
+    steps:
+      - uses: actions/checkout@v4
+      - run: uv sync --frozen
+      - run: uv run kompas-mcp doctor --live
+      - run: uv run pytest -q tests/integration
+        env:
+          KOMPAS_INTEGRATION: "1"

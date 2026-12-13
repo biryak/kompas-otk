@@ -1,0 +1,8 @@
+[
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "ЛР1 3: новая деталь Втулка"},
+ {"tool": "sketch_create", "args": {"doc": "${p.document.doc}", "plane": "XY", "name": "Эскиз_профиль", "entities": [{"type": "polyline", "closed": true, "points": [[0, 0], [48, 0], [48, 17], [75, 17], [75, 69], [40, 69], [40, 120], [0, 120]]}]}, "as": "s1", "note": "профиль вращения: Б=48, В=17, Е=75, Г=52, Д=40, А=120 (вариант 1); деталь перевёрнута - бобышка Ø80 вверх"},
+ {"tool": "part_revolve", "args": {"doc": "${p.document.doc}", "sketch": "${s1.created[0]}", "axis": "Y", "name": "Вращение_заготовка"}, "as": "r1"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Втулка.m3d"}},
+ {"tool": "select", "args": {"doc": "${doc:Втулка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 40, "expect_count": 2}, "as": "e40", "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Втулка.m3d}", "kind": "edge", "curve_type": "circle", "radius_mm": 75, "expect_count": 2}, "as": "e75", "allow_error": true}
+]

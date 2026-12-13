@@ -1,0 +1,5 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "drw_rebuild", "args": {"doc": "${doc:Держатель_ОМТ-02.000.cdw}"}, "allow_error": true, "note": "И20: перестроить СБ"},
+ {"tool": "kompas_status", "args": {}}
+]

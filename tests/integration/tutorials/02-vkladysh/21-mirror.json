@@ -1,0 +1,8 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "mirror", "features": ["${t.tree[5].obj}", "${t.tree[6].obj}", "${t.tree[7].obj}", "${t.tree[8].obj}"], "plane": "XY", "name": "Проточка_зеркально"}, "as": "m", "allow_error": true, "note": "шаг 18: зеркальный массив проточки, фасок и скруглений относительно XY (переключателя 'геометрический массив' нет)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${m.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${m.created[0]}"}, "allow_error": true, "note": "грани зеркальной копии"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "bbox", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

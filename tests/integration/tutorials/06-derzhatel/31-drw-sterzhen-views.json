@@ -1,0 +1,7 @@
+[
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "model_path": "${work}/Стержень_ОМТ-02.001.m3d", "views": ["front", "bottom"], "scale": 1}, "as": "v", "note": "Ч2 иначе: вид спереди обязателен, вид снизу - вторым"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}},
+ {"tool": "drw_set_stamp", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "cells": {}}, "note": "Ч3: что пришло в основную надпись из модели"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/sterzhen-2.png"}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Стержень_ОМТ-02.001.cdw}"}}
+]

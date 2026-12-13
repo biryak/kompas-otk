@@ -1,0 +1,53 @@
+{
+ "id": "G5",
+ "state": "final",
+ "expected": {
+  "volume_mm3": 17665.88624505735,
+  "bbox_mm": [
+   30,
+   30,
+   40
+  ]
+ },
+ "measured": {
+  "volume_mm3": 17665.886245057383,
+  "mass_kg": 0.1387832023411708,
+  "density_g_cm3": 7.855999999999998,
+  "material": "Сталь 10 ГОСТ 1050-2013",
+  "bbox_mm": [
+   30.0,
+   30.0,
+   40.0
+  ],
+  "tree": [
+   "Начало координат",
+   "Эск_втулка",
+   "Втулка",
+   "Отв_резьбовое",
+   "Резьба M20x1.5"
+  ],
+  "kompas_settings": {
+   "CalculationMethod": 2,
+   "DensityMode": false,
+   "MassSettingMode": 0,
+   "AccuracyMassProperties": 25.510205081632655
+  }
+ },
+ "volume_rel_error": 1.8533918315581865e-15,
+ "bbox_abs_error_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mass_rel_error": 1.9999232722269493e-16,
+ "thread": {
+  "designation": "M20x1.5",
+  "d": 20.0,
+  "p": 1.5,
+  "d1": 18.376,
+  "table": "cil1_24705-2004",
+  "standard": "Метрическая резьба ГОСТ 24705-2004 (ISO 724:1993)",
+  "hole_diameter": 18.376,
+  "designation_read_back": "M20x1,5"
+ }
+}

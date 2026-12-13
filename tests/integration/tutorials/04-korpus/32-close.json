@@ -1,0 +1,5 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус - чертёж.cdw}", "save": true}, "note": "шаг 35: сохранить и закрыть чертёж"},
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус.m3d}", "save": true}, "note": "закрыть модель (осталась в состоянии после сценария изменения: H_bore=42)"},
+ {"tool": "doc_list", "args": {}}
+]

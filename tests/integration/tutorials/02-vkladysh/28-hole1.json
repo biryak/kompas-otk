@@ -1,0 +1,12 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[15].obj}", "params": {"reverse": true}}, "allow_error": true, "note": "шаг 28: плоскость 67 легла снаружи (x=-67) - перевернуть"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "f1"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${t.tree[15].obj}", "${f1.candidates[0].topo}"]}, "note": "проверка: до торца x=150 должно быть 83"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "axis", "by": "two_planes", "refs": ["${t.tree[14].obj}", "${t.tree[15].obj}"], "name": "Ось_отв_сквозного"}, "as": "a1", "allow_error": true, "note": "шаг 28 (обход): ось отверстия - пересечение плоскости отверстий и плоскости 67"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вкладыш.m3d}", "plane": "${t.tree[14].obj}", "name": "Эскиз_отв_сквозного", "entities": [{"type": "polyline", "id": "h", "closed": true, "points": [[67, 62], [78.196152, 62], [70, 66.732051], [70, 90], [67, 90]]}]}, "as": "s5", "allow_error": true, "note": "шаги 25-26 (обход): полупрофиль отверстия D6 с зенковкой D12 x 120 от внутренней поверхности R65"},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Вкладыш.m3d}", "sketch": "${s5.created[0]}", "axis": "${a1.created[0]}", "angle": 360, "op": "cut", "name": "Отв_сквозное_D6_зенк_D12"}, "as": "h1", "allow_error": true, "note": "шаг 28 (обход): отверстие вырезано вращением профиля вокруг своей оси"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${h1.created[0]}"}, "allow_error": true, "note": "грани отверстия 1"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "mass", "errors"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

@@ -1,0 +1,13 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${t.tree[-1].obj}", "delete": true}, "note": "шаг 8: плоскость легла наружу (27.5 к XY) - удалить"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -0.382683, 0.92388], "expect_count": 1}, "as": "f", "note": "боковая грань заново"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "angle", "base": "${f.candidates[0].topo}", "line": "X", "angle": 5, "reverse": true, "name": "Плоскость_дно_проточки"}, "as": "pl", "note": "шаг 8: плоскость под углом 5, другая сторона (в уроке тоже 'сменить направление')"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${pl.created[0]}", "XY"]}, "note": "шаг 9: проверка стороны"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, -0.382683, 0.92388], "expect_count": 1}, "as": "f2", "note": "боковая грань после смены ревизии"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вкладыш.m3d}", "plane": "${f2.candidates[0].topo}", "name": "Эскиз_проточка", "entities": [{"type": "polyline", "id": "g", "closed": true, "points": [[53, 90], [53, 63], [76.390368, 63], [95.295941, 90], [86.750519, 90], [74.146783, 72], [60, 72], [60, 90]]}]}, "as": "s2", "allow_error": true, "note": "шаги 10-12: эскиз проточки на грани: полоса шириной 7 вокруг трапеции, числами"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "obj": "${s2.created[0]}", "sections": []}, "allow_error": true},
+ {"tool": "part_revolve", "args": {"doc": "${doc:Вкладыш.m3d}", "sketch": "${s2.created[0]}", "axis": "X", "angle": 5, "op": "cut", "name": "Проточка"}, "as": "r2", "allow_error": true, "note": "шаг 13: вырезать вращением на 5 (вместо 'до объекта' + тонкая стенка)"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "created_by": "${r2.created[0]}"}, "allow_error": true, "note": "грани проточки"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вкладыш.m3d}", "sections": ["tree", "bbox", "mass", "errors"]}}
+]

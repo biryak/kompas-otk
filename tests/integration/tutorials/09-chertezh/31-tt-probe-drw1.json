@@ -1,0 +1,8 @@
+[
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "lines": ["1 *Размеры для справок.", "2 Общие допуски по ГОСТ 30893.1 - т."]}, "allow_error": true, "note": "проба на листе 1 (с видами, без шероховатости): только ТТ"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "fit": true, "size": 800, "save_to": "${work}/calls/probe-tt-drw1.png"}, "allow_error": true},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "general_roughness": {"text": "Ra 6,3", "method": "any", "add_sign": false}}, "allow_error": true, "note": "затем шероховатость отдельным вызовом"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "fit": true, "size": 800, "save_to": "${work}/calls/probe-tt-drw1-rough.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Опора_вала_MCP_1.cdw}", "discard_changes": true}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

@@ -1,0 +1,16 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "created_by": "${t.tree[39].obj}", "expect_count": 12}, "as": "e"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "curve_type": "circle", "expect_count": 2}, "as": "ci"},
+ {"tool": "part_fillet_chamfer", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "fillet", "size": 5, "edges": ["${e.candidates[1].topo}", "${e.candidates[2].topo}", "${e.candidates[3].topo}", "${e.candidates[7].topo}", "${e.candidates[6].topo}", "${e.candidates[8].topo}", "${e.candidates[10].topo}", "${e.candidates[11].topo}", "${ci.candidates[0].topo}", "${ci.candidates[1].topo}"], "name": "Скругление_оси_R5"}, "as": "fl", "allow_error": true, "note": "Л21: R5 — кромки конуса, 4 вертикальных ребра и 4 входных ребра квадратного отверстия"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Лопасть.m3d}", "sections": ["mass", "bbox", "errors"]}},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "cone", "expect_count": 1}, "as": "cone"},
+ {"tool": "part_hole", "args": {"doc": "${doc:Лопасть.m3d}", "face": "${cone.candidates[0].topo}", "diameter": 12, "depth": 132.947, "ref1": "ZY", "dist1": 0, "ref2": "XY", "dist2": 40, "name": "Отв_D12"}, "allow_error": true, "note": "Л22-24: отверстие на конической грани — проба"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "face", "surface_type": "plane", "normal": [0, 0, -1], "extreme": "min_z", "expect_count": 1}, "as": "base"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "offset", "base": "${base.candidates[0].topo}", "offset": 60, "name": "Пл_отверстия_60"}, "as": "p60", "note": "Л23: плоскость на 60 от большого основания"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Лопасть.m3d}", "measure": ["${p60.created[0]}", "XY"]}, "allow_error": true, "note": "куда легла (нужно z=+40)"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Лопасть.m3d}", "plane": "ZY", "name": "Проба_оси_ZY", "parametric": false, "entities": [{"type": "line", "x1": 0, "y1": 0, "x2": 50, "y2": 0}, {"type": "line", "x1": 0, "y1": 0, "x2": 0, "y2": 30}]}, "as": "pr", "note": "проба: оси эскиза на ZY"},
+ {"tool": "select", "args": {"doc": "${doc:Лопасть.m3d}", "kind": "edge", "created_by": "${pr.created[0]}"}, "allow_error": true},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Лопасть.m3d}", "obj": "${pr.created[0]}", "delete": true}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Лопасть.m3d}"}}
+]

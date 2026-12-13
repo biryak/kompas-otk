@@ -1,0 +1,8 @@
+[
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [-1, 0, 0], "extreme": "min_x", "expect_count": 1}, "as": "f0", "note": "шаг 28: опорный объект 2 - торец x=0"},
+ {"tool": "aux_plane", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "offset", "base": "${f0.candidates[0].topo}", "offset": 67, "name": "Плоскость_67"}, "as": "p67", "note": "шаг 28 (обход): плоскость на 67 от торца"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${p67.created[0]}", "ZY"]}, "note": "по какую сторону от торца"},
+ {"tool": "select", "args": {"doc": "${doc:Вкладыш.m3d}", "kind": "face", "surface_type": "plane", "normal": [1, 0, 0], "extreme": "max_x", "expect_count": 1}, "as": "f1", "note": "торец x=150 - для проверки стороны"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Вкладыш.m3d}", "measure": ["${p67.created[0]}", "${f1.candidates[0].topo}"]}, "note": "расстояние до торца x=150: 83 - внутри тела, 217 - снаружи"},
+ {"tool": "doc_save", "args": {"doc": "${doc:Вкладыш.m3d}"}}
+]

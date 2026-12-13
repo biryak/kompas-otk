@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:spec-probe-1.spw}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:spec-probe-1.spw}", "fit": true, "size": 1600, "save_to": "${work}/calls/spw-2-nut-standard.png"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:spec-probe-1.spw}"}, "allow_error": true},
+ {"tool": "doc_close", "args": {"doc": "${doc:Держатель_ОМТ-02.000.spw}"}, "note": "первая спецификация: закрыть и открыть заново — обновится ли"},
+ {"tool": "doc_open", "args": {"path": "${work}/Держатель_ОМТ-02.000.spw", "read_only": false}, "as": "s"},
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "inspect_model", "args": {"doc": "${s.document.doc}", "sections": ["review"]}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

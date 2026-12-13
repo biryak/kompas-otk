@@ -1,0 +1,10 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Втулка.m3d}", "kind": "mirror", "features": ["${t.tree[-1].obj}"], "plane": "ZY", "name": "Зеркало_ребра"}, "allow_error": true, "note": "в уроке - смещённая плоскость через ось; ось детали в начале координат, это ZY"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Втулка.m3d}", "plane": "ZX", "name": "Эскиз_отв_D10", "entities": [{"type": "circle", "xc": 0, "yc": 58, "r": 5}]}, "as": "s5", "note": "L1=58, Ø10"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Втулка.m3d}", "sketch": "${s5.created[0]}", "op": "cut", "through": true, "direction": "both", "name": "Отв_D10"}, "as": "x5", "allow_error": true},
+ {"tool": "part_pattern", "args": {"doc": "${doc:Втулка.m3d}", "kind": "circular", "features": ["${x5.created[0]}"], "axis": "Y", "count": 6, "name": "Массив_отв_6"}, "allow_error": true},
+ {"tool": "part_set_properties", "args": {"doc": "${doc:Втулка.m3d}", "marking": "РТФ1.000000.003", "name": "Втулка"}, "note": "обозначение и наименование из урока"},
+ {"tool": "select", "args": {"kind": "material", "query": "М3"}, "allow_error": true},
+ {"tool": "select", "args": {"kind": "material", "query": "Сталь"}, "allow_error": true}
+]

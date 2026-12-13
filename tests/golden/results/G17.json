@@ -1,0 +1,19 @@
+{
+ "id": "G17",
+ "embodiments": [
+  {
+   "index": 0,
+   "marking": "АБВГ.711141.001",
+   "number": "",
+   "current": false,
+   "mass_kg": 0.07855999999999999
+  },
+  {
+   "index": 1,
+   "marking": "АБВГ.711141.001-01",
+   "number": "-01",
+   "current": true,
+   "mass_kg": 0.12569599999999997
+  }
+ ]
+}

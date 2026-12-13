@@ -1,0 +1,18 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"R_lobe": 20}}, "allow_error": true, "note": "проверка размера радиуса: лепестки 15 -> 20 (вторая дуга держится равенством)"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после R_lobe=20"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура: после R_lobe=20"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"R_lobe": 15, "R_neck": 8}}, "allow_error": true, "note": "лепестки обратно 15, шейка 10 -> 8, одним вызовом"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "после R_neck=8"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура: после R_neck=8"},
+ {"tool": "variables_set", "args": {"doc": "${doc:Пластина.m3d}", "items": [{"name": "R_c", "value": 105, "note": "радиус окружности центров лепестков, мм (урок: 105)"}, {"name": "R_centres", "obj": "${t.tree[1].obj}", "expr": "R_c"}, {"name": "H_plate", "value": 10}]}, "allow_error": true, "note": "возврат к размерам урока: R105 через переменную детали, толщина 10"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "params": {"R_neck": 10}}, "allow_error": true, "note": "шейка обратно 10"},
+ {"tool": "feature_edit", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[3].obj}", "params": {"Y_hole": 40}}, "allow_error": true, "note": "отверстие обратно на 40"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["tree", "mass", "bbox", "bodies", "errors", "sketches"]}, "note": "размеры урока: ждём 157696.4787 мм3"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "obj": "${t.tree[1].obj}", "sections": []}, "note": "эскиз контура: размеры урока: ждём 157696.4787 мм3"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Пластина.m3d}", "sections": ["variables", "review", "holes", "naming"]}, "note": "шаг 5 задания: ревизия результата"},
+ {"tool": "inspect_check", "args": {"doc": "${doc:Пластина.m3d}"}, "allow_error": true},
+ {"tool": "view_capture", "args": {"doc": "${doc:Пластина.m3d}", "view": "top", "fit": true, "size": 1200, "save_to": "${work}/calls/plastina-final.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${doc:Пластина.m3d}"}}
+]

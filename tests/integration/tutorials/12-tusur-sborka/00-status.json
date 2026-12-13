@@ -1,0 +1,12 @@
+[
+ {"tool": "kompas_status", "args": {}},
+ {"tool": "doc_list", "args": {}},
+ {"tool": "doc_open", "args": {"path": "${work}/Втулка.m3d", "read_only": false}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree", "bbox", "mass", "properties"]}},
+ {"tool": "doc_open", "args": {"path": "${work}/Ось.m3d", "read_only": false}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Ось.m3d}", "sections": ["tree", "bbox", "mass", "properties"]}},
+ {"tool": "doc_open", "args": {"path": "${work}/Гайка.m3d", "read_only": false}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Гайка.m3d}", "sections": ["tree", "bbox", "mass", "properties"]}},
+ {"tool": "doc_open", "args": {"path": "${work}/Корпус.m3d", "read_only": false}},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Корпус.m3d}", "sections": ["bbox", "mass", "properties"]}}
+]

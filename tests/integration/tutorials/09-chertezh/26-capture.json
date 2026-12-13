@@ -1,0 +1,4 @@
+[
+ {"tool": "view_capture", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}", "fit": true, "size": 1600, "save_to": "${work}/calls/mine-2-reopened.png"}, "allow_error": true},
+ {"tool": "doc_list", "args": {}}
+]

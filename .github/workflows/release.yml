@@ -1,0 +1,45 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write     # create the GitHub Release
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - name: Version tag matches the package
+        shell: bash
+        run: |
+          v=$(uv run python -c "import sys; sys.path.insert(0,'src'); import kompas_mcp; print(kompas_mcp.__version__)")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != package v$v"; exit 1; }
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests tools
+      - name: Unit and contract tests
+        shell: bash
+        run: |
+          set -o pipefail
+          uv run pytest -q -rfE tests/unit tests/contract 2>&1 | tee pytest.log || {
+            grep -E "^(FAILED|ERROR) " pytest.log | head -20 | sed 's/^/::error title=pytest::/'
+            exit 1; }
+      - run: uv build
+      - run: uv run python tools/build_mcpb.py
+      - name: Checksums
+        shell: bash
+        run: cd dist && sha256sum *.whl *.tar.gz *.mcpb > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Point install.ps1 at this repository (forks)
+        shell: bash
+        run: sed -i "s#biryak/kompas-otk#${GITHUB_REPOSITORY}#g" scripts/install.ps1 docs/release-notes.md  # forks
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/*.whl dist/*.tar.gz dist/*.mcpb dist/SHA256SUMS.txt \
+            scripts/install.ps1 --title "kompas-mcp ${GITHUB_REF_NAME}" --notes-file docs/release-notes.md

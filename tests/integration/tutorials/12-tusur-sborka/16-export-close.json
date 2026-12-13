@@ -1,0 +1,3 @@
+[
+ {"tool": "export", "args": {"sources": ["${doc:Сборочный чертеж _ РТФ1.000000.000 СБ.cdw}", "${doc:Спецификация_Сборка_РТФ1.000000.000.spw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}, "as": "e", "allow_error": true, "note": "отчёт: сборочный чертёж и спецификация в PDF [Т.6: the pass ran this file's first call only; 17-close closed the documents]"}
+]

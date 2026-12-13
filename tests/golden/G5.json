@@ -1,0 +1,6 @@
+{"id": "G5", "stage": "MVP",
+ "task": "Втулка Ø30×40 со сквозной резьбой М20×1.5 по оси.",
+ "params": {"D": 30, "L": 40, "thread": "M20x1.5"},
+ "expect": {"bbox_mm": [30, 30, 40], "thread_designation": "M20x1.5", "thread_minor_d_mm": 18.3762024},
+ "criteria": {"volume_rel": 5e-4, "bbox_abs_mm": 0.01, "mass_rel": 1e-4},
+ "note": "Резьба условная: объём считается по внутреннему диаметру D1 из thread.db КОМПАС."}

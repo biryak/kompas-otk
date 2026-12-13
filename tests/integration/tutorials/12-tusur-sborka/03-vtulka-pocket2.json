@@ -1,0 +1,5 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Втулка.m3d}", "sketch": "${t.tree[12].obj}", "op": "cut", "depth": 50, "direction": "reverse", "name": "Полость_D70_H50"}, "as": "x", "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Втулка.m3d}", "sections": ["tree", "mass"]}}
+]

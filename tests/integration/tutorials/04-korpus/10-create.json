@@ -1,0 +1,20 @@
+[
+ {"tool": "kompas_status", "args": {}, "note": "состояние"},
+ {"tool": "doc_list", "args": {}, "note": "что открыто до начала"},
+ {"tool": "select", "args": {"kind": "thread", "query": "M42x2"}, "allow_error": true, "note": "резьба М42х2 из справочника"},
+ {"tool": "select", "args": {"kind": "thread", "query": "М42×2"}, "allow_error": true, "note": "то же кириллицей и знаком умножения, как пишет урок"},
+ {"tool": "select", "args": {"kind": "thread", "query": "M42"}, "allow_error": true, "note": "крупный шаг для сравнения"},
+ {"tool": "select", "args": {"kind": "thread", "query": "M42x2 ГОСТ 24705-2004"}, "allow_error": true, "note": "с номером стандарта, как в уроке"},
+ {"tool": "select", "args": {"kind": "material", "query": "Сталь 45"}, "allow_error": true, "note": "шаг 3: материал урока среди уже взятых из справочника"},
+ {"tool": "doc_create", "args": {"kind": "part"}, "as": "p", "note": "шаг 1: новая деталь"},
+ {"tool": "part_set_properties", "args": {"doc": "${p.document.doc}", "name": "Корпус", "marking": "ВГТУ.ХХХХХХ.001"}, "allow_error": true, "note": "шаг 2: наименование и обозначение из урока (обозначение в уроке - шаблон с ХХХХХХ)"},
+ {"tool": "doc_save", "args": {"doc": "${p.document.doc}", "path": "${work}/Корпус.m3d"}, "as": "sv", "note": "сохранить сразу"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "XY", "name": "Эскиз_корпус_с_фланцами", "entities": [{"type": "polyline", "id": "c", "closed": true, "points": [[-65, 0], [-65, 50], [-53, 50], [-53, 30], [53, 30], [53, 50], [65, 50], [65, 0]]}], "constraints": [{"type": "fix", "a": "c.0:start"}, {"type": "equal_length", "a": "c.0", "b": "c.6"}, {"type": "equal_length", "a": "c.1", "b": "c.5"}], "dimensions": [{"type": "length", "of": "c.0", "var": "RF"}, {"type": "vertical", "a": "c.0:start", "b": "c.3:start", "var": "RC"}, {"type": "length", "of": "c.1", "var": "TF"}, {"type": "length", "of": "c.7", "var": "LK"}]}, "as": "s1", "note": "шаг 6: эскиз 1 на XY, контур из отрезков; размеры ПРИНЯТЫ (в уроке на рис. 2.2)"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${s1.created[0]}", "sections": []}, "note": "состояние эскиза 1"},
+ {"tool": "part_revolve", "args": {"doc": "${sv.document.doc}", "sketch": "${s1.created[0]}", "axis": "X", "angle": 360, "name": "Корпус_горизонтальный"}, "as": "r1", "note": "шаг 8: элемент вращения 1"},
+ {"tool": "sketch_create", "args": {"doc": "${sv.document.doc}", "plane": "XY", "name": "Эскиз_патрубок_с_фланцем", "entities": [{"type": "polyline", "id": "b", "closed": true, "points": [[0, 0], [27, 0], [27, 52], [30, 52], [30, 62], [0, 62]]}], "constraints": [{"type": "fix", "a": "b.0:start"}], "dimensions": [{"type": "length", "of": "b.0", "var": "RB"}, {"type": "length", "of": "b.1", "var": "HB"}, {"type": "length", "of": "b.4", "var": "RT"}, {"type": "length", "of": "b.5", "var": "HT"}]}, "as": "s2", "note": "шаг 9: эскиз 2 на XY от начала координат; Ø60 из урока, остальное ПРИНЯТО (рис. 2.4)"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "obj": "${s2.created[0]}", "sections": []}, "note": "состояние эскиза 2"},
+ {"tool": "part_revolve", "args": {"doc": "${sv.document.doc}", "sketch": "${s2.created[0]}", "axis": "Y", "angle": 360, "name": "Патрубок_вертикальный"}, "as": "r2", "allow_error": true, "note": "шаг 11: элемент вращения 2 вокруг вертикальной оси"},
+ {"tool": "inspect_model", "args": {"doc": "${sv.document.doc}", "sections": ["tree", "bbox", "mass", "variables", "errors", "properties"]}},
+ {"tool": "doc_save", "args": {"doc": "${sv.document.doc}"}}
+]

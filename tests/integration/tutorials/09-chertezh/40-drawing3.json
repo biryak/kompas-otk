@@ -1,0 +1,10 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Опора_вала_MCP_2.cdw}"}, "note": "лист 2: ТТ за рамкой, подвинуть нечем; закрыт (сохранён для сравнения)"},
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A4"}, "as": "d", "note": "перезапуск 2: лист A4 заново"},
+ {"tool": "drw_tech_requirements", "args": {"doc": "${d.document.doc}", "lines": ["1 *Размеры для справок.", "2 Общие допуски по ГОСТ 30893.1 - т.", "3 Маркировать Ч и клеймить К по АБВ.ХХ.ХХХ ТУ."], "general_roughness": {"text": "Ra 6,3", "method": "any", "add_sign": false}}, "allow_error": true, "note": "ТТ и шероховатость - на пустой лист, до видов"},
+ {"tool": "drw_create_views", "args": {"doc": "${d.document.doc}", "model_path": "${work}/Опора_вала.m3d", "views": ["front", "top"], "scale": 1, "x": 119, "y": 172, "gap": 6}, "as": "v"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Опора_вала_MCP_3.cdw"}, "as": "ds"},
+ {"tool": "drw_add_section", "args": {"doc": "${ds.document.doc}", "base_view": 2, "kind": "cut_view", "line": [57, 0, -72, 0], "letter": "Б", "x": 119, "y": 219}, "as": "s", "allow_error": true, "note": "разрез Б-Б, точки справа налево"},
+ {"tool": "view_capture", "args": {"doc": "${ds.document.doc}", "fit": true, "size": 800, "save_to": "${work}/calls/mine-3-views.png"}, "allow_error": true},
+ {"tool": "doc_save", "args": {"doc": "${ds.document.doc}"}, "allow_error": true}
+]

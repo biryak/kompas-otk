@@ -1,0 +1,6 @@
+[
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["tree"]}, "as": "t"},
+ {"tool": "sketch_create", "args": {"doc": "${doc:Вилка.m3d}", "plane": "${t.tree[-1].obj}", "entities": [{"type": "circle", "id": "c", "xc": 0, "yc": 0, "r": 25}], "dimensions": [{"type": "diameter", "of": "c", "var": "D50"}]}, "as": "s5", "note": "шаг 30: окружность d50 на смещённой плоскости"},
+ {"tool": "part_extrude", "args": {"doc": "${doc:Вилка.m3d}", "sketch": "${s5.created[0]}", "depth": 10, "direction": "reverse"}, "as": "e5", "allow_error": true, "note": "шаг 31: «до ближайшей поверхности» нет; на 10 внутрь тела"},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Вилка.m3d}", "sections": ["bbox", "mass", "bodies", "errors"]}}
+]

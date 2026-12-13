@@ -1,0 +1,7 @@
+[
+ {"tool": "doc_close", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "discard_changes": true}, "note": "лист 1: главный вид на графе 26, места под разрез нет - перезапуск (свой временный чертёж)"},
+ {"tool": "doc_open", "args": {"path": "${work}/Корпус_РТФ1.000000.001.cdw", "read_only": false}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "model_path": "${work}/Корпус.m3d", "views": ["front", "top"], "scale": 0.4, "x": 95, "y": 172, "gap": 15}, "note": "вид слева не ставится: его место - под разрез А-А"},
+ {"tool": "drw_add_section", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "base_view": 2, "kind": "cut_view", "line": [170, 0, -170, 0], "letter": "А", "x": 250, "y": 172}, "note": "фронтальный разрез через ось и два резьбовых отверстия"},
+ {"tool": "view_capture", "args": {"doc": "${doc:Корпус_РТФ1.000000.001.cdw}", "fit": true, "size": 1400, "save_to": "${work}/korpus-2-section.png"}}
+]

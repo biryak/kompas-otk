@@ -1,0 +1,4 @@
+{"id": "G13", "stage": "MVP",
+ "task": "«Грязная» модель (имена по умолчанию, свободный материал, нет обозначения, переменная без комментария, вырез мимо материала) → review.",
+ "expect": {"codes_at_least": ["DEFAULT_NAMES", "NO_DESIGNATION", "MATERIAL_UNVERIFIED", "VARIABLES_WITHOUT_NOTE"]},
+ "note": "PLAN §11: модель от человека; пока собирается API без stage-проверок."}

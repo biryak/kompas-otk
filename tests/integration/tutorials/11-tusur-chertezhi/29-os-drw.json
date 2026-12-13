@@ -1,0 +1,11 @@
+[
+ {"tool": "doc_create", "args": {"kind": "drawing", "sheet_format": "A4"}, "as": "d", "note": "ЛР2 6: Ось, А4 вертикально"},
+ {"tool": "doc_save", "args": {"doc": "${d.document.doc}", "path": "${work}/Ось_РТФ1.000000.004.cdw"}},
+ {"tool": "drw_create_views", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}", "model_path": "${work}/Ось.m3d", "views": ["front", "top"], "scale": 0.5, "x": 105, "y": 205, "gap": 25}},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}", "view": 1, "dimensions": [{"p1": [25, 20, 0], "p2": [29, 0, 0], "orientation": "vertical", "offset": 10}, {"p1": [29, 0, 0], "p2": [29, -50, 0], "orientation": "vertical", "offset": 10}, {"p1": [25, 20, 0], "p2": [23, -150, 0], "orientation": "vertical", "offset": 18}, {"p1": [23, -150, 0], "p2": [25, -120, 0], "orientation": "vertical", "offset": 12}, {"p1": [-25, -148, 0], "p2": [25, -148, 0], "orientation": "horizontal", "offset": -10, "prefix": "M", "suffix": "×1,5"}, {"p1": [-25, -148, 0], "p2": [-23, -150, 0], "orientation": "vertical", "offset": -10, "suffix": "×45°"}]}, "allow_error": true},
+ {"tool": "drw_add_dimension", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}", "view": 2, "dimensions": [{"kind": "diameter", "center": [0, 0, 0], "radius": 29, "angle": 225}, {"p1": [-25, 20, 0], "p2": [25, 20, 0], "orientation": "horizontal", "offset": -24.5}, {"p1": [0, 20, -25], "p2": [0, 20, 25], "orientation": "vertical", "offset": 24.5}]}, "allow_error": true},
+ {"tool": "inspect_model", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}", "sections": ["review"]}},
+ {"tool": "doc_save", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}"}},
+ {"tool": "view_capture", "args": {"doc": "${doc:Ось_РТФ1.000000.004.cdw}", "fit": true, "size": 1000, "save_to": "${work}/os-1-final.png"}},
+ {"tool": "export", "args": {"sources": ["${doc:Ось_РТФ1.000000.004.cdw}"], "formats": ["pdf"], "out_dir": "${work}", "wait_s": 60}}
+]
